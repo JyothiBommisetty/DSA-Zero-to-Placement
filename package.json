@@ -1,0 +1,16 @@
+{
+  "name": "algopath",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/build-hosted.cjs && node --test tests/*.test.cjs",
+    "check-links": "node scripts/check-links.cjs",
+    "build:standalone": "node scripts/build-standalone.cjs",
+    "test:browser": "playwright test",
+    "build:hosted": "node scripts/build-hosted.cjs",
+    "build:firebase": "node scripts/build-firebase.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1"
+  }
+}

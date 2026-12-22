@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t3f2WNmkYcGUL0k/focVeVyZXmPs2qt8f/1mgTnFjeM=' 'sha256-Gw8l5ny6QMLtPkG0z6Ko7578/BSFZfw/2Av0PGB6aP0=' 'sha256-KKXXZ3kQWDz0ztIoeAhUv00H1mqeDFqhPMlbgXYJlWw=' 'sha256-rsi0q+3/GLan4+84PpDlxy8LRLFKJjGdROJEPkTON2Q=' 'sha256-0vBK8cZTFbgM93IJSh7ttFSkveEt8k6HjtAWvFzwiMw=' 'sha256-qUxoFiUyyiRtIBZ54BWa5ZBrDIaVHzvR/Q8voso2te4=' 'sha256-LvEgKtIIoQEhbLEuqhDSoVuCv0K2AlRQO2Wvfi/IYj0='; style-src 'sha256-06f5l4SIq+GdY+82LN7I/zZJhAuxPry0OZKTe+ae3Mo='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free, placement-focused data structures and algorithms practice with progress tracking, notes, and revision.">
+<meta name="theme-color" content="#17251f">
+<meta property="og:title" content="AlgoPath — Free DSA Roadmap">
+<meta property="og:description" content="Build DSA skills one practice problem at a time.">
+<title>AlgoPath — Free DSA Roadmap</title>
+<style>:root{color-scheme:light;--bg:#f5f6fa;--surface:#fff;--text:#26304a;--muted:#657087;--line:#dce1eb;--accent:#4b4fbc;--accent-bg:#edefFF;--accent-text:white;--green:#176b4a;--green-bg:#ddefe7;--gold:#795000;--gold-bg:#fff0ce;--red:#a32c3a;--red-bg:#fde5e7;--side:#171c35;--side-text:#ccd1e7;--focus:#524fc5;--shadow:0 3px 16px #25324a0a}
+html[data-theme=dark]{color-scheme:dark;--bg:#111526;--surface:#1b2036;--text:#eef1fa;--muted:#b4bed4;--line:#3c445e;--accent:#b6baff;--accent-bg:#353956;--accent-text:#15182d;--green:#8ee6b7;--green-bg:#164636;--gold:#ffdf86;--gold-bg:#54431c;--red:#ffc0c7;--red-bg:#562832;--focus:#c3c6ff;--shadow:none}
+*,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.62}a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input,textarea,select{max-width:100%}[hidden]{display:none!important}.skip{position:fixed;top:8px;left:8px;background:var(--surface);padding:12px;z-index:1000;transform:translateY(-150%)}.skip:focus{transform:translateY(0)}
+.shell{display:flex;min-height:100vh}.sidebar{width:238px;position:fixed;inset:0 auto 0 0;background:var(--side);color:#fff;padding:22px 15px;display:flex;flex-direction:column;overflow:auto;z-index:10}.brand{display:flex;gap:12px;align-items:center;padding:0 9px 26px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#6d65dc;font-size:23px;font-weight:800;color:white}.brand strong{font-size:22px;letter-spacing:-.7px}.brand small{display:block;font-size:13px;color:var(--side-text)}.side-label{font-weight:750;letter-spacing:1px;text-transform:uppercase;color:#adb5d5;font-size:12px;margin:18px 10px 6px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:none;background:transparent;color:var(--side-text);text-align:left;border-radius:9px;min-height:44px;padding:10px;margin:3px 0;font-size:14px}.nav[aria-current=page]{color:white;background:#333b62;font-weight:750}.nav:hover{background:#293253}.nav .nav-icon{width:24px;text-align:center;font-size:17px}.nav-count{margin-left:auto}.side-bottom{margin-top:auto;padding:20px 10px 4px;color:#c9cee2;font-size:13px;line-height:1.5}.main{margin-left:238px;min-width:0;flex:1}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 26px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}.top-left,.top-actions{display:flex;align-items:center;gap:9px;min-width:0}.crumb{color:var(--muted);font-size:14px;font-weight:650}.btn{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:9px;min-height:42px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:650;text-decoration:none}.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.primary:hover{color:var(--accent-text);filter:brightness(.93)}.mobile{display:none}.wrap{max-width:1320px;margin:auto;padding:26px 28px 44px}.hero{border-radius:18px;background:linear-gradient(115deg,#25294d,#4547a0 68%,#5052ae);color:#fff;padding:26px 30px;display:grid;grid-template-columns:1.65fr 1fr;gap:30px;align-items:center}.eyebrow{font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:#eff0ff;font-weight:750}.hero h1{font-size:clamp(28px,3vw,40px);line-height:1.14;margin:8px 0 12px;letter-spacing:-1.2px}.hero p{margin:0 0 18px;color:#f2f2ff;font-size:15px;max-width:510px}.hero-btn{background:white;color:#33358a;border:0;min-height:44px}.hero-progress{display:grid;gap:7px}.hero-progress strong{font-size:38px;letter-spacing:-1px}.hero-progress span{color:#fff}.hero-progress progress{--fill:#9cecbf;--track:#737bbd}
+progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:var(--track,var(--line));color:var(--fill,var(--green));display:block}progress::-webkit-progress-bar{background:var(--track,var(--line));border-radius:8px}progress::-webkit-progress-value{background:var(--fill,var(--green));border-radius:8px}progress::-moz-progress-bar{background:var(--fill,var(--green));border-radius:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:17px 0 24px}.stat{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}.stat-icon,.topic-icon{background:var(--accent-bg);color:var(--accent);border-radius:9px;width:40px;height:40px;display:grid;place-items:center;flex:none;font-size:19px;font-weight:750}.stat .label{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:23px;line-height:1.25}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 14px}.section-head h1,.section-head h2{font-size:23px;margin:0;letter-spacing:-.45px}.section-head p{color:var(--muted);font-size:14px;margin:4px 0 0}.seg{display:flex;gap:3px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px}.seg button{border:0;background:transparent;color:var(--muted);font-size:13px;padding:10px 12px;white-space:nowrap;border-radius:7px;font-weight:700;min-height:42px}.seg button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent)}
+.toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(4,minmax(105px,1fr));gap:10px;margin-bottom:10px}.field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:10px;min-height:44px;width:100%;min-width:0;font-size:14px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.toolbar-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.results{font-size:14px;color:var(--muted);flex:1;min-width:180px}.active-filter{background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:650;border-radius:7px;padding:5px 9px}.topic{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin:10px 0;overflow:hidden;scroll-margin-top:82px}.topic-top{display:grid;grid-template-columns:40px 1fr minmax(85px,115px) 20px;align-items:center;gap:13px;width:100%;padding:16px 18px;border:none;background:var(--surface);color:var(--text);text-align:left;min-height:60px}.topic-top:hover{background:var(--accent-bg)}.topic-title strong{display:block;font-size:16px}.topic-title small{font-size:13px;color:var(--muted);display:block;margin-top:2px}.topic-progress{font-size:12px;text-align:right;color:var(--muted)}.topic-progress progress{margin-top:5px;height:6px}.chev{color:var(--muted);text-align:center}.learn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:11px 18px;font-size:13px;color:var(--muted)}.problem-head,.problem-row{display:grid;grid-template-columns:52px minmax(180px,1fr) minmax(65px,85px) minmax(75px,100px) minmax(81px,100px) minmax(126px,145px);gap:10px;align-items:center;padding:11px 15px}.problem-head{font-size:12px;background:var(--bg);color:var(--muted);font-weight:750}.problem-row{border-top:1px solid var(--line);min-height:66px;scroll-margin-top:85px}.problem-row:focus-within{background:var(--accent-bg)}.problem-row.solved .problem-name{color:var(--muted)}.check-wrap{display:flex;justify-content:flex-start;align-items:center}.check{width:21px;height:21px;accent-color:var(--green);cursor:pointer}.problem-name{font-weight:650;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.secondary-text{font-size:12px;color:var(--muted);display:block;font-weight:500}.badge{display:inline-block;font-size:12px;font-weight:750;padding:4px 8px;white-space:nowrap;border-radius:6px}.Easy{color:var(--green);background:var(--green-bg)}.Medium{color:var(--gold);background:var(--gold-bg)}.Hard{color:var(--red);background:var(--red-bg)}.problem-platform{font-size:13px;color:var(--muted);font-weight:650}.row-study{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.row-study .btn{padding:7px 8px;min-height:38px;font-size:13px}.flag{height:38px;min-width:38px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:18px;font-weight:700}.flag[aria-pressed=true]{color:var(--gold);background:var(--gold-bg);border-color:var(--gold)}.flag:hover{border-color:var(--accent)}.guide-open{background:var(--accent-bg);color:var(--accent);border-color:transparent}.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}.alert{background:var(--gold-bg);color:var(--gold);border:1px solid currentColor;border-radius:10px;padding:13px 15px;margin-bottom:15px}.alert p{margin:4px 0}.alert .btn{margin-top:6px}.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.resource,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px}.resource h2,.resource h3,.panel h2{font-size:17px;margin:0 0 7px}.resource p,.panel p{font-size:14px;color:var(--muted);margin:7px 0 12px}.week{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:14px;margin:9px 0}.week-info{flex:1;min-width:0}.week-info small{display:block;color:var(--muted);font-size:13px;margin:3px 0 6px}.chart{display:grid;gap:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px}.chart-row{display:grid;grid-template-columns:minmax(110px,165px) 1fr 55px;align-items:center;gap:12px;font-size:13px}.chart-row progress{height:9px}.note{color:var(--muted);font-size:13px;line-height:1.6}.link-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.dialog,.mobile-dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:17px;padding:23px;width:min(650px,calc(100% - 24px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 15px 70px #0d12285a}.dialog::backdrop,.mobile-dialog::backdrop{background:#10162caa}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog h2{font-size:24px;line-height:1.2;margin:14px 0 8px;overflow-wrap:anywhere}.dialog h3{font-size:16px;margin:23px 0 6px}.dialog p{margin:5px 0 12px;color:var(--muted)}.hint{background:var(--accent-bg);border-radius:10px;padding:14px;line-height:1.6}.dialog .field textarea{resize:vertical;min-height:112px}.dialog .tag-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dialog .tag-list span{color:var(--accent);background:var(--accent-bg);border-radius:7px;font-size:12px;padding:4px 8px}.dialog .backup-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.backup-stats div{background:var(--bg);padding:12px;border-radius:8px}.backup-stats strong{display:block;font-size:21px}.mobile-dialog{max-width:340px;margin:12px auto 12px 12px;background:var(--side);color:white}.mobile-dialog .btn{background:#313859;color:#fff;border-color:#505c83}.toast{position:fixed;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:12px 17px;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 5px 28px #171c3533;border-radius:10px;z-index:30;font-size:14px}.small{font-size:12px}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1120px){.sidebar{width:210px}.main{margin-left:210px}.wrap{padding:22px 18px}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .field:first-child{grid-column:1/-1}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.problem-head,.problem-row{grid-template-columns:34px minmax(120px,1fr) 68px 77px 79px minmax(115px,128px);gap:7px;padding:10px}.row-study{gap:2px}.row-study .btn{padding:6px}.flag{min-width:34px;width:34px}.problem-row .btn{padding:7px 8px}}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.mobile{display:inline-flex}.top{padding:12px 14px}.wrap{padding:19px 15px}.hero{grid-template-columns:1fr;gap:12px;padding:23px 21px}.hero-progress{max-width:330px}.hero-progress strong{font-size:31px}.top-actions{gap:6px}.stat-grid{gap:10px}.topic-top{padding:14px 12px}}
+@media(max-width:650px){.wide{display:none}.crumb{font-size:13px}.top-actions .btn{min-width:44px;padding:8px}.top{gap:6px}.top-left{gap:6px}.wrap{padding:14px 10px 28px}.hero{border-radius:13px}.hero h1{font-size:28px}.stat{padding:11px;gap:8px}.stat strong{font-size:19px}.stat .label{font-size:12px}.stat-icon{width:34px;height:34px;font-size:17px}.section-head{align-items:flex-start;flex-direction:column;margin-top:18px}.seg{width:100%}.seg button{flex:1}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolbar-sub{gap:6px}.results{flex-basis:100%}.topic-top{grid-template-columns:32px minmax(0,1fr) 71px 14px;gap:8px}.topic-icon{width:32px;height:32px}.topic-title strong{font-size:14px}.topic-title small,.topic-progress{font-size:11px}.problem-head{display:none}.problem-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:7px 9px;padding:13px 12px;align-items:start}.check-wrap{grid-column:1;grid-row:1;padding-top:2px}.problem-info{grid-column:2/-1;grid-row:1;min-width:0}.problem-name{font-size:15px}.problem-difficulty{grid-column:2;grid-row:2;align-self:center}.problem-platform{grid-column:3;grid-row:2;justify-self:end;align-self:center}.practice-link{grid-column:2;grid-row:3;justify-self:start;min-height:44px;min-width:84px}.row-study{grid-column:2/-1;grid-row:4;gap:7px}.row-study .btn,.flag{height:44px;min-width:44px;font-size:14px}.flag{font-size:19px}.problem-row .row-study{justify-content:flex-start}.chart-row{grid-template-columns:112px minmax(0,1fr) 45px}.chart{padding:13px}.week{flex-wrap:wrap;gap:8px}.week>.btn{margin-left:40px}.dialog{padding:17px}.learn-row{padding:10px 13px}.dialog .backup-stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:400px){.top{flex-wrap:wrap}.top-left{flex:1;min-width:170px}.top-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}#recoverBackup{font-size:12px;padding:8px}.dialog .link-row .btn{flex-grow:1}}
+
+/* Student workspace */
+.student-panel{margin:14px 0;padding:20px;min-width:0}
+.student-panel h2{font-size:19px;margin:0 0 8px}
+.student-panel h3{font-size:16px;margin:15px 0 8px}
+.student-panel p{overflow-wrap:anywhere}
+.student-panel>.btn{margin:6px 8px 6px 0}
+.student-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.student-kpis .resource strong{display:block;font-size:22px;color:var(--text)}
+.student-kpis .small,.study-info .small{color:var(--muted)}
+.student-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.topic-checkboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.topic-choice{display:flex;gap:8px;align-items:center;min-height:40px;color:var(--text);font-size:14px}
+.topic-choice input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.study-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 0;min-width:0;flex-wrap:wrap}
+.study-row .study-info{display:grid;gap:3px;min-width:160px;flex:1}
+.study-row .link-row{margin:0;justify-content:flex-end}
+.study-row strong{overflow-wrap:anywhere}
+.study-row .field{min-width:130px}
+.student-panel summary{cursor:pointer;font-weight:750;padding:4px 0}
+.student-panel .hint-step{margin-top:10px}
+.hint-step p{margin:8px 0 6px;color:var(--text)}
+.hint-step .btn{margin:4px 5px 4px 0}
+.note-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.student-list{margin-top:14px}
+#content>.search{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:12px}
+.timer{font-size:18px;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.activity-entry{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dialog .student-panel{padding:14px;background:var(--bg)}
+.dialog .student-panel .field{margin-top:10px}
+@media(max-width:850px){.student-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.student-form,.topic-checkboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.student-form,.topic-checkboxes{grid-template-columns:1fr}.student-panel{padding:15px}.study-row .link-row{justify-content:flex-start}.study-row>.btn{min-height:44px}.study-info{flex-basis:100%}.student-kpis .resource{padding:12px}.student-kpis .resource strong{font-size:18px}}
+
+/* AlgoPath — study studio. A quiet, high-contrast workspace built around the next task. */
+:root{
+  --bg:#f1f4f2;--surface:#ffffff;--text:#1d2924;--muted:#52655c;--line:#dce5df;
+  --accent:#136a50;--accent-bg:#e5f2eb;--accent-text:#fff;--green:#126345;--green-bg:#e0f2e6;
+  --gold:#89550a;--gold-bg:#fff1d6;--red:#a02c42;--red-bg:#fce7eb;
+  --side:#17251f;--side-text:#c1cec6;--focus:#167b5b;--shadow:0 2px 3px #182c1f08;
+  --nav-hover:#263b30;--nav-active:#2d4938;--dark-panel:#1d3329;--soft-panel:#f4f8f5;
+}
+html[data-theme=dark]{
+  --bg:#111b16;--surface:#1a2821;--text:#eef5ef;--muted:#a8bdb0;--line:#33463b;
+  --accent:#8bd5a9;--accent-bg:#273e31;--accent-text:#14231a;--green:#9ce0b6;--green-bg:#254b36;
+  --gold:#ffd385;--gold-bg:#473820;--red:#ffb4c0;--red-bg:#482831;
+  --side:#101a14;--side-text:#b5c9ba;--focus:#a0e7b1;--shadow:none;--nav-hover:#23372a;
+  --nav-active:#294938;--dark-panel:#20372b;--soft-panel:#202f26;
+}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.shell{min-height:100vh}
+.sidebar{width:242px;padding:26px 14px 20px;border-right:1px solid #ffffff12}
+.brand{padding:0 12px 25px;gap:11px;align-items:center}
+.brand strong{font-size:23px;font-weight:780;letter-spacing:-1px;line-height:1.2}
+.brand small{font-size:13px;color:#b3c6ba;margin-top:4px}
+.logo{width:43px;height:43px;display:flex;justify-content:center;align-items:flex-end;gap:3px;padding:9px;border-radius:12px;background:#b9e9c5;box-shadow:0 2px 9px #0003}
+.logo span{display:block;background:#1d4530;border-radius:2px 2px 0 0;width:6px}
+.logo span:nth-child(1){height:12px}.logo span:nth-child(2){height:19px}.logo span:nth-child(3){height:25px}
+.side-label{color:#9db4a3;letter-spacing:.09em;font-size:12px;font-weight:650;margin:24px 14px 8px}
+.nav{position:relative;padding:10px 12px;gap:10px;border-radius:8px;min-height:42px;margin:3px 0;color:var(--side-text);font-weight:550;font-size:14px;transition:background .16s,color .16s}
+.nav:hover{background:var(--nav-hover);color:#fff}
+.nav[aria-current=page]{background:var(--nav-active);color:#edfff2;font-weight:700}
+.nav[aria-current=page]::before{content:"";position:absolute;width:3px;left:0;top:11px;bottom:11px;background:#a6e5b8;border-radius:0 3px 3px 0}
+.nav .nav-icon{font-weight:600;font-size:20px;line-height:1;width:23px;color:#a9cab4}
+.nav[aria-current=page] .nav-icon{color:#cfefda}
+.nav-count{background:#ffffff0e;border-radius:5px;padding:1px 7px;font-size:12px;font-variant-numeric:tabular-nums}
+.side-bottom{border-top:1px solid #ffffff1a;margin: auto 10px 0;padding:18px 1px 3px;color:#b6cbbd;font-size:12px}
+.main{margin-left:242px}
+.top{height:68px;padding:0 34px;background:var(--surface);border-bottom:1px solid var(--line)}
+.crumb{color:var(--text);font-size:15px;font-weight:650}
+.top-actions{gap:8px}
+.btn{border-color:var(--line);border-radius:7px;min-height:42px;padding:8px 13px;font-weight:650;font-size:14px;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.btn:hover{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-text)}
+.primary:hover{background:var(--accent);color:var(--accent-text);filter:brightness(.9)}
+#theme{font-size:18px;min-width:42px}
+.top-actions #export,.top-actions #import{background:transparent}
+.wrap{padding:32px 34px 48px;max-width:1430px}
+.section-head{margin:0 0 21px;align-items:center;gap:16px}
+.section-head h1{font-size:clamp(27px,3vw,36px);font-weight:750;letter-spacing:-1.25px;line-height:1.15;margin:0 0 6px}
+.section-head p{font-size:15px;color:var(--muted);margin:0;max-width:720px}
+.today-heading{margin:0 0 23px}
+.today-heading h1{font-size:clamp(30px,3vw,40px);letter-spacing:-1.5px}
+.today-heading p{font-size:14px;font-weight:550}
+.hero{background:var(--dark-panel);border:1px solid #2b4936;border-radius:12px;padding:22px 25px;gap:30px;color:#f5f9f6;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);box-shadow:none;margin-bottom:16px}
+.hero-copy h2{font-size:25px;font-weight:740;letter-spacing:-.8px;margin:0 0 4px;color:#fff;line-height:1.2}
+.hero p{font-size:14px;color:#c2d9ca;margin:0 0 15px}
+.hero-btn{background:#bae8c6;border-color:#bae8c6;color:#1c3d27;font-weight:750;min-height:40px}
+.hero-btn:hover{color:#17321f;background:#dbf4de;border-color:#dbf4de}
+.hero-progress{gap:6px;padding-left:24px;border-left:1px solid #ffffff26;max-width:420px}
+.hero-progress strong{font-size:42px;font-weight:750;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.hero-progress span{color:#d3e6d8;font-weight:500;font-size:14px}
+.hero-progress progress{--fill:#b9e9c5;--track:#486253;height:7px}
+.stat-grid{border:1px solid var(--line);border-radius:11px;background:var(--surface);gap:0;overflow:hidden;margin:0 0 29px}
+.stat{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:15px 17px;gap:10px}
+.stat:last-child{border-right:0}
+.stat-icon,.topic-icon{background:var(--accent-bg);color:var(--accent);border-radius:7px;width:38px;height:38px;font-size:18px}
+.stat strong{font-size:22px;letter-spacing:-.65px;font-weight:750;color:var(--text)}
+.stat .label{font-size:13px;font-weight:550}
+.resource,.panel,.topic,.week,.chart{border-radius:11px;box-shadow:var(--shadow)}
+.panel,.resource{padding:22px}
+.student-panel{margin:0 0 16px}
+.student-panel h2,.panel h2,.resource h3{font-size:19px;line-height:1.35;margin:0 0 5px;font-weight:730;letter-spacing:-.35px}
+.panel p,.resource p{font-size:14px;line-height:1.65}
+.welcome-panel{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:var(--accent-bg);border:1px solid var(--line);border-left:3px solid var(--accent);padding:15px 18px;margin-bottom:20px;box-shadow:none}
+.welcome-panel h2{font-size:16px;margin:0;white-space:nowrap}
+.welcome-panel p{flex:1;min-width:220px;margin:0;font-size:14px;color:var(--text)}
+.student-kpis{background:var(--surface);border:1px solid var(--line);border-radius:11px;gap:0;margin:0 0 24px;overflow:hidden}
+.student-kpis .resource{padding:19px 20px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;min-width:0}
+.student-kpis .resource:last-child{border-right:0}
+.student-kpis .resource strong{font-size:25px;letter-spacing:-.65px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.3;margin-bottom:4px}
+.student-kpis .resource .small{font-size:13px;font-weight:550}
+.today-columns{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:20px;align-items:start}
+.daily-main,.daily-rail{min-width:0;display:grid;gap:15px;align-content:start}
+.today-columns .student-panel{margin:0;min-width:0}
+.session-panel{padding:25px;border-top:4px solid var(--accent)}
+.session-panel h2{font-size:23px;letter-spacing:-.65px}
+.session-panel>p.note{margin:0 0 18px}
+.session-panel>p:not(.note){margin:0 0 10px;font-weight:620;color:var(--text)}
+.session-panel>.btn,.session-panel>a.btn{margin:0 0 16px}
+.study-row{padding:17px 0;gap:12px;align-items:center}
+.study-row:last-child{padding-bottom:0}
+.study-row .study-info{gap:5px;min-width:145px}
+.study-row .study-info strong{font-size:15px;font-weight:700;line-height:1.35}
+.study-row .study-info .small{font-size:12px;line-height:1.5;color:var(--muted)}
+.study-row .link-row{gap:6px}
+.study-row .btn:not(.primary){font-size:13px}
+.review-panel{padding:20px;background:var(--surface)}
+.review-panel h2{font-size:18px}
+.daily-progress{background:var(--dark-panel);color:#effaf2;padding:23px;border-color:#37503e;box-shadow:none}
+.daily-progress h2{color:#f2fff5;font-size:17px;font-weight:600;letter-spacing:0}
+.daily-progress-number{font-size:48px;font-weight:780;line-height:1.15;letter-spacing:-2px;color:#c6f1d0;font-variant-numeric:tabular-nums;margin-top:10px}
+.daily-progress p{color:#d6e8d9;font-size:14px;margin:5px 0 15px}
+.daily-progress progress{--fill:#bceec9;--track:#506958;height:8px;margin:12px 0 18px}
+.daily-progress .btn{background:transparent;border-color:#90b69b;color:#e8f6eb;margin:0;width:100%}
+.daily-progress .btn:hover{background:#294b37;border-color:#d2f5da;color:#fff}
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;gap:12px}
+.field{font-size:13px;font-weight:650}
+.field input,.field select,.field textarea,#content>.search{border-radius:7px;min-height:44px;background:var(--soft-panel);padding:10px 11px}
+.field select{padding-right:12px}
+.toolbar-sub{margin:14px 0}
+.results{font-size:14px;font-weight:550}
+.seg{border-radius:7px;background:var(--soft-panel);border:1px solid var(--line)}
+.seg button{border-radius:6px;font-weight:650;font-size:13px}
+.topic{margin:10px 0;border-color:var(--line)}
+.topic-top{min-height:71px;gap:15px;padding:15px 18px}
+.topic-top:hover{background:var(--soft-panel)}
+.topic-title strong{font-size:16px;letter-spacing:-.1px}
+.topic-title small{font-size:13px}
+.topic-icon{background:var(--soft-panel);border:1px solid var(--line);border-radius:7px;color:var(--accent)}
+.topic-progress{font-size:13px;font-variant-numeric:tabular-nums}
+.problem-head{font-weight:650;font-size:12px;letter-spacing:.02em;background:var(--soft-panel)}
+.problem-row{min-height:68px}
+.problem-row:hover{background:var(--soft-panel)}
+.problem-row:focus-within{background:var(--accent-bg)}
+.problem-name{font-weight:650;color:var(--text);font-size:14px}
+.problem-name:hover{color:var(--accent);text-decoration:underline}
+.badge{font-size:12px;font-weight:650;border-radius:5px;padding:4px 8px}
+.practice-link{border-color:var(--line);font-weight:700}
+.guide-open{background:var(--accent-bg);color:var(--accent)}
+.flag{border-radius:6px}
+.dialog{border-radius:13px;box-shadow:0 22px 75px #0a18125c;max-width:740px;width:min(740px,calc(100% - 24px))}
+.dialog h2{font-size:26px;letter-spacing:-.7px}
+.dialog .student-panel{background:var(--soft-panel)}
+.dialog .hint{border-left:3px solid var(--accent)}
+.mobile-dialog{background:var(--side);color:#fff}
+.mobile-dialog .btn{background:var(--nav-active);border-color:#496b56;color:#fff}
+@media(max-width:1120px){.sidebar{width:218px}.main{margin-left:218px}.wrap{padding:25px 23px 38px}.top{padding:0 23px}.stat-grid .stat:nth-child(2n){border-right:0}.stat-grid .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.today-columns{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:14px}.session-panel{padding:20px}.student-kpis .resource{padding:15px 13px}}
+@media(max-width:960px) and (min-width:901px){.today-columns{grid-template-columns:minmax(0,1fr)}.daily-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.top{height:64px;padding:0 16px}.wrap{padding:24px 18px 36px}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:20px;gap:18px}.hero-progress{padding-left:18px}.hero-progress strong{font-size:36px}.today-columns{grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr)}}
+@media(max-width:690px){.today-columns{grid-template-columns:1fr}.daily-rail{grid-template-columns:1fr}.student-kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}.student-kpis .resource:nth-child(2n){border-right:0}.student-kpis .resource:nth-child(-n+2){border-bottom:1px solid var(--line)}.wrap{padding:22px 13px 34px}.section-head{align-items:flex-start;gap:10px;margin-bottom:17px}.section-head h1{font-size:30px}.today-heading h1{font-size:32px}.today-heading{flex-direction:row;align-items:center;flex-wrap:wrap}.hero{grid-template-columns:1fr;padding:18px;gap:15px}.hero-progress{border-left:0;border-top:1px solid #ffffff26;padding-left:0;padding-top:11px;max-width:none}.hero-copy h2{font-size:23px}.hero-progress strong{font-size:35px}.stat-grid .stat{padding:13px 10px;gap:8px}.stat strong{font-size:20px}.stat-icon{width:32px;height:32px}.welcome-panel{padding:15px;flex-direction:column;align-items:flex-start;gap:5px}.welcome-panel p{min-width:0}.student-panel,.panel,.resource{padding:16px}.session-panel{padding:19px 16px}.section-head .btn{min-height:42px}.toolbar{padding:13px;gap:10px}.topic-top{padding:13px 11px;gap:9px}.topic-title strong{font-size:15px}.topic-title small,.topic-progress{font-size:12px}.topic-icon{width:32px;height:32px}.problem-name{font-size:15px}.study-row{gap:9px;padding:15px 0}.study-row .study-info{flex-basis:100%;min-width:0}.study-row .link-row{justify-content:flex-start}.top{height:auto;min-height:64px;padding:10px 12px;gap:7px}.top-actions{gap:5px}.top-actions .btn{min-height:42px;padding:8px}.crumb{font-size:14px}.daily-progress{padding:20px}}
+@media(max-width:400px){.top-left{min-width:0}.top-actions{flex-wrap:wrap}.student-kpis .resource strong{font-size:22px}.stat .label{font-size:12px}.stat strong{font-size:19px}.nav{min-height:44px}.today-heading .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.nav,.btn{transition:none}}
+/* Keep the navigation comfortably visible on shorter desktop screens. */
+.sidebar{scrollbar-width:thin;scrollbar-color:#476b54 var(--side)}
+@media(max-height:820px) and (min-width:901px){.sidebar{padding-top:18px;padding-bottom:12px}.brand{padding-bottom:15px}.side-label{margin-top:15px;margin-bottom:5px}.nav{min-height:39px;padding-top:7px;padding-bottom:7px;margin:2px 0}.side-bottom{padding-top:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#mainContent">Skip to main content</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Sidebar">
+<div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span></div><div><strong>AlgoPath</strong><small>DSA workspace</small></div></div>
+<nav id="desktopNav" aria-label="Workspace navigation"></nav>
+<div class="side-bottom">Progress is saved locally. Export a backup before switching browsers or devices.</div>
+</aside>
+<main id="mainContent" class="main" tabindex="-1">
+<header class="top">
+<div class="top-left"><button id="menu" class="btn mobile" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">☰</button><div class="crumb" id="crumb">Practice / Roadmap</div></div>
+<div class="top-actions"><button class="btn" id="theme" aria-pressed="false" aria-label="Switch to dark mode">☾</button><button class="btn" id="export" aria-label="Export progress backup">⇩ <span class="wide">Backup</span></button><button class="btn" id="import" aria-label="Import progress backup">⇧ <span class="wide">Restore</span></button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+</header>
+<div class="wrap">
+<section id="storageAlert" class="alert" aria-live="polite" hidden></section>
+<section id="hero" class="hero" aria-labelledby="heroTitle">
+<div class="hero-copy"><h2 id="heroTitle">Your learning path</h2><p>Track your progress across the complete DSA catalog.</p><button class="btn hero-btn" id="resume">Start practicing</button></div>
+<div class="hero-progress"><strong id="pct">0%</strong><span id="overall">0 / 269 problems solved</span><progress id="heroBar" value="0" max="269" aria-label="Overall problem progress"></progress></div>
+</section>
+<div id="stats" class="stat-grid" aria-label="Overview statistics"></div>
+<div id="content" aria-live="off"></div>
+<noscript><section class="alert">AlgoPath needs JavaScript to display the practice sheet and tracker. You can still practice directly on <a href="https://leetcode.com/problemset/">LeetCode</a> or <a href="https://cses.fi/problemset/">CSES</a>.</section></noscript>
+</div>
+</main>
+</div>
+<dialog id="mobileNav" class="mobile-dialog" aria-labelledby="mobileTitle"><div class="dialog-head"><h2 id="mobileTitle">AlgoPath</h2><button id="closeNav" class="btn" aria-label="Close navigation">×</button></div><nav id="mobileNavItems" aria-label="Mobile workspace navigation"></nav></dialog>
+<dialog id="guideDialog" class="dialog" aria-labelledby="guideTitle"><div id="guideContent"></div></dialog>
+<dialog id="importDialog" class="dialog" aria-labelledby="importTitle"><div id="importContent"></div></dialog>
+<div id="notice" role="status" class="toast" hidden></div>
+<script>window.TOPICS=[];
+const topic=(name,icon,week,learn,rows)=>TOPICS.push({name,icon,week,learn,rows});
+topic("Foundations","⌘",1,"https://www.khanacademy.org/computing/computer-science/algorithms",`
+H|E|solve-me-first|Solve Me First|Return the sum of the two inputs.|O(1)
+H|E|simple-array-sum|Simple Array Sum|Accumulate elements in a running total.|O(n)
+H|E|compare-the-triplets|Compare Triplets|Compare each pair and update two scores.|O(1)
+H|E|a-very-big-sum|A Very Big Sum|Use an integer type wide enough for the accumulated total.|O(n)
+H|E|diagonal-difference|Diagonal Difference|Sum both matrix diagonals and take their absolute difference.|O(n)
+H|E|plus-minus|Plus Minus|Count positive, negative, and zero values then compute fractions.|O(n)
+H|E|mini-max-sum|Mini-Max Sum|Subtract minimum and maximum from the total.|O(n)
+H|E|birthday-cake-candles|Birthday Cake Candles|Track maximum and its frequency.|O(n)
+C|E|1068|Weird Algorithm|Apply the even/odd rule repeatedly until 1.|O(steps)
+C|E|1094|Increasing Array|Maintain the adjusted previous maximum; add deficits.|O(n)
+C|E|1617|Bit Strings|Compute 2^n mod M with repeated squaring.|O(log n)
+L|E|fizz-buzz|Fizz Buzz|Check both divisors before checking each independently.|O(n)
+L|E|palindrome-number|Palindrome Number|Reject negatives; reverse half the digits and compare.|O(log n)
+`);
+topic("Sorting","⇅",1,"https://visualgo.net/en/sorting",`
+H|E|insertionsort1|Insertion Sort I|Shift larger values right until the last element fits.|O(n)
+H|E|insertionsort2|Insertion Sort II|Maintain a sorted prefix and insert each subsequent value.|O(n²)
+H|E|countingsort1|Counting Sort I|Tally values in a bounded count array.|O(n+k)
+H|E|countingsort2|Counting Sort II|Emit each integer as often as its count indicates.|O(n+k)
+L|E|merge-sorted-array|Merge Sorted Array|Fill from the end, choosing the larger remaining element.|O(m+n)
+L|M|sort-an-array|Sort an Array|Split into halves and merge their recursively sorted results.|O(n log n)
+L|M|sort-colors|Sort Colors|Use low, mid and high pointers to partition 0s, 1s and 2s.|O(n)
+L|E|relative-sort-array|Relative Sort Array|Count values; emit designated order then sorted leftovers.|O(n+k)
+C|E|1621|Distinct Numbers|Insert values into a set and return its size.|O(n log n)
+`);
+topic("Arrays & matrices","▦",2,"https://www.geeksforgeeks.org/dsa/array-data-structure/",`
+L|E|remove-duplicates-from-sorted-array|Remove Duplicates from Sorted Array|Maintain a write pointer for the next distinct element.|O(n)
+L|E|remove-element|Remove Element|Copy allowed elements into the array prefix.|O(n)
+L|E|move-zeroes|Move Zeroes|Compact nonzero values forward, then fill remainder with zeroes.|O(n)
+L|E|missing-number|Missing Number|XOR all indices 0 through n with all values.|O(n)
+L|E|max-consecutive-ones|Max Consecutive Ones|Reset running streak at zero and track max.|O(n)
+L|E|best-time-to-buy-and-sell-stock|Best Time to Buy and Sell Stock|Track minimum price and maximize today's price minus minimum.|O(n)
+L|E|majority-element|Majority Element|Cancel differing values using Boyer-Moore voting.|O(n)
+L|M|maximum-subarray|Maximum Subarray|At each index choose extending the sum or starting fresh.|O(n)
+L|M|maximum-product-subarray|Maximum Product Subarray|Track max and min ending products; negative factors swap roles.|O(n)
+L|M|rotate-array|Rotate Array|Reverse whole array and then the two partitions.|O(n)
+L|M|product-of-array-except-self|Product of Array Except Self|Combine prefix and running suffix products without division.|O(n)
+L|M|set-matrix-zeroes|Set Matrix Zeroes|Use first row and column as markers with two separate flags.|O(mn)
+L|M|rotate-image|Rotate Image|Transpose matrix then reverse each row.|O(n²)
+L|M|spiral-matrix|Spiral Matrix|Traverse four shrinking boundaries, checking crossed limits.|O(mn)
+L|M|next-permutation|Next Permutation|Find rightmost ascent; swap pivot with next larger suffix value and reverse suffix.|O(n)
+L|M|merge-intervals|Merge Intervals|Sort by start and merge into the last overlapping interval.|O(n log n)
+L|M|insert-interval|Insert Interval|Append preceding ranges, merge overlaps, append remaining ranges.|O(n)
+L|M|subarray-sum-equals-k|Subarray Sum Equals K|Count previous prefix sums equal to current prefix minus k.|O(n)
+L|M|find-the-duplicate-number|Find the Duplicate Number|Treat values as next indices and find the cycle entry using Floyd.|O(n)
+L|H|first-missing-positive|First Missing Positive|Place value x at index x-1 if 1<=x<=n. First mismatch answers.|O(n)
+L|H|trapping-rain-water|Trapping Rain Water|Maintain left and right maximums and move the smaller side inward.|O(n)
+C|E|1643|Maximum Subarray Sum|Use Kadane's algorithm, preserving the all-negative case.|O(n)
+`);
+topic("Hashing","\#",2,"https://www.geeksforgeeks.org/dsa/hashing-data-structure/",`
+L|E|two-sum|Two Sum|Look up target minus current in a map of previous values and indices.|O(n)
+L|E|contains-duplicate|Contains Duplicate|Use a set to detect repeated values.|O(n)
+L|E|valid-anagram|Valid Anagram|Compare character frequency counts.|O(n)
+L|E|intersection-of-two-arrays|Intersection of Two Arrays|Intersect sets to return unique common values.|O(m+n)
+L|E|ransom-note|Ransom Note|Count available letters and decrement each required occurrence.|O(n+m)
+L|E|isomorphic-strings|Isomorphic Strings|Maintain a bijection with two directional maps.|O(n)
+L|M|group-anagrams|Group Anagrams|Group by sorted characters or frequency tuple.|O(nk log k)
+L|M|longest-consecutive-sequence|Longest Consecutive Sequence|Start runs only at values with no predecessor in the set.|O(n) expected
+L|M|top-k-frequent-elements|Top K Frequent Elements|Count frequencies; bucket items by frequency.|O(n)
+L|M|continuous-subarray-sum|Continuous Subarray Sum|Store earliest index of each prefix remainder; require distance >=2.|O(n)
+`);
+topic("Binary search","⌕",3,"https://cp-algorithms.com/num_methods/binary_search.html",`
+L|E|binary-search|Binary Search|Maintain low/high bounds and discard the impossible half.|O(log n)
+L|E|search-insert-position|Search Insert Position|Find first index with value at least target.|O(log n)
+L|E|first-bad-version|First Bad Version|Find the first true in the monotonic predicate.|O(log n)
+L|E|sqrtx|Sqrt(x)|Binary search integer roots; avoid overflow in squares.|O(log x)
+L|M|find-first-and-last-position-of-element-in-sorted-array|Find First and Last Position|Use lower and upper bounds and verify equality.|O(log n)
+L|M|search-in-rotated-sorted-array|Search Rotated Array|Determine the sorted half and whether target is inside it.|O(log n)
+L|M|search-in-rotated-sorted-array-ii|Search Rotated Array II|Shrink ambiguous equal boundaries before sorted-half logic.|O(n) worst
+L|M|find-minimum-in-rotated-sorted-array|Find Minimum in Rotated Array|Compare mid to the right value to retain the half with pivot.|O(log n)
+L|M|find-peak-element|Find Peak Element|Compare mid with mid+1; move uphill until bounds meet.|O(log n)
+L|M|single-element-in-a-sorted-array|Single Element in Sorted Array|Align mid to an even index; intact pairs imply singleton to the right.|O(log n)
+L|M|search-a-2d-matrix|Search a 2D Matrix|Binary search virtual linear indices then convert to row/column.|O(log(mn))
+L|M|koko-eating-bananas|Koko Eating Bananas|Binary search speed; sum rounded-up hours to test feasibility.|O(n log max)
+L|M|capacity-to-ship-packages-within-d-days|Capacity to Ship Packages|Binary search capacity using greedy number-of-days check.|O(n log S)
+L|M|minimum-number-of-days-to-make-m-bouquets|Minimum Days for Bouquets|Binary search day; count nonoverlapping ready runs of size k.|O(n log max)
+L|H|split-array-largest-sum|Split Array Largest Sum|Search max allowed sum; greedily count partitions.|O(n log S)
+L|H|median-of-two-sorted-arrays|Median of Two Sorted Arrays|Binary search smaller-array partition until cross inequalities hold.|O(log min(m,n))
+`);
+topic("Strings","Aa",3,"https://www.geeksforgeeks.org/dsa/string-data-structure/",`
+L|E|valid-palindrome|Valid Palindrome|Skip nonalphanumeric characters with inward pointers; compare lowercase.|O(n)
+L|E|reverse-string|Reverse String|Swap characters from opposite ends.|O(n)
+L|E|longest-common-prefix|Longest Common Prefix|Compare columns until a string ends or a character differs.|O(total characters)
+L|E|roman-to-integer|Roman to Integer|Subtract a symbol when smaller than next, otherwise add it.|O(n)
+L|E|rotate-string|Rotate String|Check equal lengths and whether goal occurs in s+s.|O(n²) naive
+L|M|reverse-words-in-a-string|Reverse Words in a String|Split on whitespace, reverse words and join with single spaces.|O(n)
+L|M|string-to-integer-atoi|String to Integer|Trim spaces, parse sign and digits, clamp to 32-bit range.|O(n)
+L|M|longest-palindromic-substring|Longest Palindromic Substring|Expand about every odd/even center and keep longest interval.|O(n²)
+L|M|string-compression|String Compression|Read character runs; write character and count if >1.|O(n)
+L|M|decode-string|Decode String|Push nested outer strings and repeat counts; restore at closing bracket.|O(output length)
+`);
+topic("Two pointers & sliding window","↔",4,"https://usaco.guide/silver/two-pointers",`
+L|M|two-sum-ii-input-array-is-sorted|Two Sum II|Move left for too-small sums and right for too-large sums.|O(n)
+L|E|squares-of-a-sorted-array|Squares of a Sorted Array|Compare absolute endpoints, filling result from largest down.|O(n)
+L|M|3sum|3Sum|Sort, fix one value, then use two pointers; skip duplicates.|O(n²)
+L|M|4sum|4Sum|Fix two sorted values and solve remaining two-sum.|O(n³)
+L|M|container-with-most-water|Container With Most Water|Evaluate both endpoints; move the shorter one inward.|O(n)
+L|M|longest-substring-without-repeating-characters|Longest Substring Without Repeating Characters|Move left beyond duplicate's prior position; extend right.|O(n)
+L|M|longest-repeating-character-replacement|Longest Repeating Character Replacement|Shrink when window length minus max character frequency exceeds k.|O(n)
+L|M|max-consecutive-ones-iii|Max Consecutive Ones III|Maintain a window with at most k zeroes.|O(n)
+L|M|minimum-size-subarray-sum|Minimum Size Subarray Sum|For positive values, shrink whenever the sum reaches target.|O(n)
+L|M|permutation-in-string|Permutation in String|Slide a fixed-length window comparing character counts.|O(n)
+L|M|fruit-into-baskets|Fruit Into Baskets|Maintain at most two distinct values in the window.|O(n)
+L|H|minimum-window-substring|Minimum Window Substring|Expand until requirements covered then shrink to minimize.|O(n+m)
+L|H|sliding-window-maximum|Sliding Window Maximum|Use decreasing deque of indices and discard expired ones.|O(n)
+`);
+topic("Recursion & backtracking","↳",4,"https://www.geeksforgeeks.org/dsa/backtracking-algorithms/",`
+L|E|fibonacci-number|Fibonacci Number|Use base cases 0 and 1; maintain two previous values.|O(n)
+L|M|powx-n|Pow(x, n)|Repeatedly square and halve exponent; invert for negative n.|O(log n)
+L|M|subsets|Subsets|Branch on including or excluding each element.|O(n·2^n)
+L|M|subsets-ii|Subsets II|Sort values; skip repeated choices at the same recursion depth.|O(n·2^n)
+L|M|permutations|Permutations|Choose each unused element recursively with used flags.|O(n·n!)
+L|M|permutations-ii|Permutations II|Sort and skip duplicate choices when previous equal value unused.|O(n·n!)
+L|M|combination-sum|Combination Sum|Recurse from same index to reuse candidates; prune excessive sums.|O(exponential)
+L|M|combination-sum-ii|Combination Sum II|Sort, advance to i+1 after choice, skip duplicate siblings.|O(2^n·n)
+L|M|letter-combinations-of-a-phone-number|Phone Number Letter Combinations|Select one mapped letter per digit recursively.|O(n·4^n)
+L|M|generate-parentheses|Generate Parentheses|Add opens when available; close only unmatched opens.|O(n·Catalan(n))
+L|M|word-search|Word Search|DFS matching adjacent cells; mark used then restore on backtrack.|O(mn·4^L)
+L|M|palindrome-partitioning|Palindrome Partitioning|Try each palindromic prefix then recurse on suffix.|O(n·2^n)
+L|H|n-queens|N-Queens|Place one queen per row tracking columns and diagonals.|O(n!)
+L|H|sudoku-solver|Sudoku Solver|Try legal digits at an empty cell and undo unsuccessful choices.|O(9^empty)
+`);
+topic("Linked lists","⛓",5,"https://visualgo.net/en/list",`
+L|E|reverse-linked-list|Reverse Linked List|Maintain prev, current and next pointers; reverse each next link.|O(n)
+L|E|middle-of-the-linked-list|Middle of Linked List|Advance slow one step and fast two steps until fast ends.|O(n)
+L|E|merge-two-sorted-lists|Merge Two Sorted Lists|From a dummy head attach smaller current node repeatedly.|O(m+n)
+L|E|linked-list-cycle|Linked List Cycle|Slow/fast pointers meet if a cycle exists.|O(n)
+L|E|palindrome-linked-list|Palindrome Linked List|Find middle, reverse second half, compare; restore links.|O(n)
+L|E|intersection-of-two-linked-lists|Intersection of Two Linked Lists|Switch each pointer to the other head at null.|O(m+n)
+L|E|remove-linked-list-elements|Remove Linked List Elements|Use dummy head, skipping matching nodes.|O(n)
+L|M|remove-nth-node-from-end-of-list|Remove Nth Node From End|Keep two pointers n apart using a dummy head.|O(n)
+L|M|linked-list-cycle-ii|Linked List Cycle II|After Floyd meeting, move pointers from head and meeting point to entry.|O(n)
+L|M|add-two-numbers|Add Two Numbers|Traverse both digit lists maintaining carry.|O(max(m,n))
+L|M|odd-even-linked-list|Odd Even Linked List|Build odd and even chains then attach even head.|O(n)
+L|M|reorder-list|Reorder List|Split, reverse second half and interleave nodes.|O(n)
+L|M|sort-list|Sort List|Recursively split with slow/fast pointers and merge sorted halves.|O(n log n)
+L|M|copy-list-with-random-pointer|Copy List With Random Pointer|Map old nodes to copies, then assign both links.|O(n)
+L|H|reverse-nodes-in-k-group|Reverse Nodes in k-Group|Confirm a full group, reverse links and reconnect boundaries.|O(n)
+`);
+topic("Stacks & queues","≡",5,"https://cp-algorithms.com/data_structures/stack_queue_modification.html",`
+L|E|valid-parentheses|Valid Parentheses|Push opens; validate and pop matching top on closing bracket.|O(n)
+L|E|implement-queue-using-stacks|Implement Queue Using Stacks|Transfer input stack to output only when output empty.|O(1) amortized
+L|E|implement-stack-using-queues|Implement Stack Using Queues|Rotate previous queue elements after pushing new item.|O(n) push
+L|E|next-greater-element-i|Next Greater Element I|Maintain decreasing stack and record resolved next-greater values.|O(n+m)
+L|M|min-stack|Min Stack|Store each value alongside running minimum.|O(1)
+L|M|evaluate-reverse-polish-notation|Evaluate Reverse Polish Notation|Push numbers; pop two operands, compute and push result.|O(n)
+L|M|daily-temperatures|Daily Temperatures|Pop decreasing indices when a warmer day arrives.|O(n)
+L|M|next-greater-element-ii|Next Greater Element II|Scan circular array twice using a decreasing stack.|O(n)
+L|M|online-stock-span|Online Stock Span|Maintain decreasing price/span pairs combining popped spans.|O(1) amortized
+L|M|asteroid-collision|Asteroid Collision|Check only positive stack tops colliding with negative incoming values.|O(n)
+L|M|remove-k-digits|Remove K Digits|Pop larger preceding digits while deletions remain.|O(n)
+L|M|sum-of-subarray-minimums|Sum of Subarray Minimums|Find smaller boundaries with asymmetric tie rules; count contribution.|O(n)
+L|H|largest-rectangle-in-histogram|Largest Rectangle in Histogram|Pop stack at lower heights; compute width between smaller bars.|O(n)
+L|H|maximal-rectangle|Maximal Rectangle|Turn each matrix row into histogram heights and solve histogram.|O(mn)
+`);
+topic("Bit manipulation & math","01",6,"https://cp-algorithms.com/algebra/bit-manipulation.html",`
+L|E|single-number|Single Number|XOR all numbers to cancel equal pairs.|O(n)
+L|E|number-of-1-bits|Number of 1 Bits|Clear lowest set bit with n & (n-1) repeatedly.|O(set bits)
+L|E|counting-bits|Counting Bits|Use dp[i]=dp[i>>1]+(i&1).|O(n)
+L|E|power-of-two|Power of Two|Check positive value with exactly one set bit.|O(1)
+L|E|reverse-bits|Reverse Bits|Extract bits and shift into reversed result.|O(32)
+L|E|hamming-distance|Hamming Distance|Count set bits of XOR of the two values.|O(set bits)
+L|M|single-number-ii|Single Number II|Count each bit modulo three and reconstruct integer.|O(32n)
+L|M|single-number-iii|Single Number III|Split values using a set bit of XOR of all values.|O(n)
+L|M|bitwise-and-of-numbers-range|Bitwise AND of Numbers Range|Shift endpoints until common prefix remains; restore shifts.|O(log n)
+L|M|count-primes|Count Primes|Sieve by marking multiples of primes starting at p².|O(n log log n)
+C|E|1754|Coin Piles|Total divisible by 3 and larger pile <= twice smaller.|O(1)
+`);
+topic("Greedy & intervals","◇",6,"https://usaco.guide/silver/greedy-sorting",`
+L|E|assign-cookies|Assign Cookies|Sort both lists and give smallest adequate cookie to least greedy child.|O(n log n+m log m)
+L|E|lemonade-change|Lemonade Change|Track 5 and 10 bills; prioritize 10+5 change for 20.|O(n)
+L|M|jump-game|Jump Game|Maintain farthest reachable index and reject inaccessible positions.|O(n)
+L|M|jump-game-ii|Jump Game II|Track current reach boundary and next farthest reach.|O(n)
+L|M|gas-station|Gas Station|Require nonnegative total net gas; reset start after negative running balance.|O(n)
+L|M|non-overlapping-intervals|Non-overlapping Intervals|Sort by end and greedily keep compatible intervals.|O(n log n)
+L|M|minimum-number-of-arrows-to-burst-balloons|Minimum Arrows to Burst Balloons|Sort by end and shoot earliest ending balloon; skip covered ones.|O(n log n)
+L|M|partition-labels|Partition Labels|Track last positions; close partition when all its letters end.|O(n)
+L|M|hand-of-straights|Hand of Straights|Process smallest remaining value and take consecutive group members.|O(n log n)
+L|M|valid-parenthesis-string|Valid Parenthesis String|Maintain minimum and maximum possible unmatched open counts.|O(n)
+L|H|candy|Candy|Scan ratings from both directions and take max assignment per child.|O(n)
+C|E|1629|Movie Festival|Select movies in earliest-finish order.|O(n log n)
+`);
+topic("Binary trees","♧",7,"https://visualgo.net/en/bst",`
+L|E|binary-tree-inorder-traversal|Inorder Traversal|Recurse left, visit node, recurse right.|O(n)
+L|E|binary-tree-preorder-traversal|Preorder Traversal|Visit node before traversing left and right.|O(n)
+L|E|binary-tree-postorder-traversal|Postorder Traversal|Visit children before processing node.|O(n)
+L|E|maximum-depth-of-binary-tree|Maximum Depth of Binary Tree|Return 1+max child depth; null gives 0.|O(n)
+L|E|same-tree|Same Tree|Compare node values and null structure recursively.|O(n)
+L|E|invert-binary-tree|Invert Binary Tree|Recursively swap left and right children.|O(n)
+L|E|symmetric-tree|Symmetric Tree|Recursively compare mirror positions in two subtrees.|O(n)
+L|E|diameter-of-binary-tree|Diameter of Binary Tree|Compute depths bottom-up; maximize left+right depths.|O(n)
+L|E|balanced-binary-tree|Balanced Binary Tree|Compute child heights and propagate imbalance.|O(n)
+L|M|binary-tree-level-order-traversal|Level Order Traversal|BFS in batches of current queue length.|O(n)
+L|M|binary-tree-zigzag-level-order-traversal|Zigzag Level Order Traversal|BFS levels, reversing odd-level output.|O(n)
+L|M|binary-tree-right-side-view|Binary Tree Right Side View|Record final node in every BFS level.|O(n)
+L|M|lowest-common-ancestor-of-a-binary-tree|Lowest Common Ancestor|If both child calls find targets, return current node.|O(n)
+L|M|construct-binary-tree-from-preorder-and-inorder-traversal|Construct Tree from Preorder & Inorder|Take root from preorder; use inorder index map to split subtrees.|O(n)
+L|M|path-sum-ii|Path Sum II|DFS tracking path and remaining sum; accept matching leaves.|O(n+output)
+L|M|flatten-binary-tree-to-linked-list|Flatten Binary Tree|Reverse preorder; link each node to previously processed node.|O(n)
+L|M|count-complete-tree-nodes|Count Complete Tree Nodes|Detect perfect subtree using extreme depths and count directly.|O(log² n)
+L|H|binary-tree-maximum-path-sum|Binary Tree Maximum Path Sum|Return best one-sided gain; update answer using two nonnegative gains.|O(n)
+L|H|serialize-and-deserialize-binary-tree|Serialize and Deserialize Tree|Preorder with null markers; parser recursively consumes tokens.|O(n)
+`);
+topic("Binary search trees","⌥",7,"https://www.geeksforgeeks.org/dsa/binary-search-tree-data-structure/",`
+L|E|search-in-a-binary-search-tree|Search in a BST|Descend left/right by comparing target and current key.|O(h)
+L|E|minimum-absolute-difference-in-bst|Minimum Absolute Difference in BST|Compare adjacent keys during inorder traversal.|O(n)
+L|E|convert-sorted-array-to-binary-search-tree|Sorted Array to BST|Choose midpoint recursively as root for balanced subtrees.|O(n)
+L|M|insert-into-a-binary-search-tree|Insert into a BST|Descend by comparisons to a null child position.|O(h)
+L|M|delete-node-in-a-bst|Delete Node in a BST|For two children replace with inorder successor and remove it.|O(h)
+L|M|validate-binary-search-tree|Validate BST|Pass strict lower and upper bounds to each child.|O(n)
+L|M|kth-smallest-element-in-a-bst|Kth Smallest in BST|Stop inorder traversal after k visited nodes.|O(h+k)
+L|M|lowest-common-ancestor-of-a-binary-search-tree|LCA of BST|Descend while both keys lie on the same side.|O(h)
+L|M|binary-search-tree-iterator|BST Iterator|Store left spine; after popping, push right child's left spine.|O(1) amortized
+L|M|recover-binary-search-tree|Recover BST|Detect inversions in inorder and swap misplaced endpoints.|O(n)
+`);
+topic("Heaps","△",8,"https://visualgo.net/en/heap",`
+L|E|last-stone-weight|Last Stone Weight|Pop two largest stones and insert positive difference.|O(n log n)
+L|E|kth-largest-element-in-a-stream|Kth Largest in a Stream|Maintain a min heap of size k; root is kth largest.|O(log k) add
+L|M|kth-largest-element-in-an-array|Kth Largest in Array|Keep only k largest values in min heap.|O(n log k)
+L|M|k-closest-points-to-origin|K Closest Points to Origin|Maintain k smallest squared distances using max heap.|O(n log k)
+L|M|task-scheduler|Task Scheduler|Calculate required slots from most frequent task groups.|O(n)
+L|M|reorganize-string|Reorganize String|Always use most frequent available letter different from previous.|O(n log alphabet)
+L|M|find-k-pairs-with-smallest-sums|K Pairs with Smallest Sums|Heap merges sorted pair-sum rows, advancing selected row.|O(k log min(k,m))
+L|H|merge-k-sorted-lists|Merge K Sorted Lists|Heap holds next node from each list, push successor after pop.|O(N log k)
+L|H|find-median-from-data-stream|Median from Data Stream|Balance max heap lower half and min heap upper half.|O(log n) insert
+`);
+topic("Graphs & connectivity","◎",8,"https://cp-algorithms.com/graph/breadth-first-search.html",`
+L|E|find-if-path-exists-in-graph|Find if Path Exists|Build adjacency lists and traverse from source to destination.|O(V+E)
+L|M|number-of-islands|Number of Islands|DFS/BFS every new land cell, marking its component.|O(mn)
+L|E|flood-fill|Flood Fill|Traverse neighbors of the original color and recolor reachable cells.|O(mn)
+L|M|max-area-of-island|Max Area of Island|DFS count each new land component and track maximum.|O(mn)
+L|M|rotting-oranges|Rotting Oranges|Multi-source BFS of initial rotten cells; layer count gives minutes.|O(mn)
+L|M|01-matrix|01 Matrix|Multi-source BFS from every zero to nearest undiscovered cells.|O(mn)
+L|M|surrounded-regions|Surrounded Regions|Mark all O cells connected to boundary; flip remaining O cells.|O(mn)
+L|M|clone-graph|Clone Graph|Maintain original-to-copy map while visiting neighbors.|O(V+E)
+L|M|number-of-provinces|Number of Provinces|Count new connected components in adjacency matrix.|O(n²)
+L|M|is-graph-bipartite|Is Graph Bipartite?|Alternate colors in each component and detect same-color edges.|O(V+E)
+L|M|course-schedule|Course Schedule|Kahn topological sort; all vertices must be processed.|O(V+E)
+L|M|course-schedule-ii|Course Schedule II|Queue zero-indegree vertices, appending each to order.|O(V+E)
+L|M|network-delay-time|Network Delay Time|Dijkstra min heap; take largest shortest distance if reachable.|O(E log V)
+L|M|cheapest-flights-within-k-stops|Cheapest Flights Within K Stops|Relax edges for k+1 rounds from a copy of prior distances.|O(kE)
+L|M|path-with-minimum-effort|Path With Minimum Effort|Dijkstra using maximum edge difference as path cost.|O(mn log(mn))
+L|M|redundant-connection|Redundant Connection|DSU detects first edge joining already-connected vertices.|O(E α(V))
+L|M|accounts-merge|Accounts Merge|Union accounts sharing emails and collect sorted emails.|O(N log N)
+L|M|min-cost-to-connect-all-points|Min Cost to Connect All Points|Prim MST on implicit complete Manhattan-distance graph.|O(n²)
+L|H|word-ladder|Word Ladder|BFS through one-character word changes using dictionary membership.|O(N·L²·alphabet)
+L|H|critical-connections-in-a-network|Critical Connections|DFS discovery times and low links; child low > parent discovery marks bridge.|O(V+E)
+C|M|1667|Message Route|BFS with parent pointers; reconstruct shortest unweighted route.|O(V+E)
+C|M|1671|Shortest Routes I|Dijkstra with wide distances and stale heap-entry skipping.|O(E log V)
+C|M|1676|Road Construction|Union components, count components and maximum component size.|O(E α(V))
+`);
+topic("Dynamic programming","▤",9,"https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",`
+L|E|climbing-stairs|Climbing Stairs|Routes to i equal routes to i-1 plus routes to i-2.|O(n)
+L|E|min-cost-climbing-stairs|Min Cost Climbing Stairs|Compute cheapest route from either preceding step.|O(n)
+L|M|house-robber|House Robber|Choose skipping current house or adding it to dp two back.|O(n)
+L|M|house-robber-ii|House Robber II|Solve twice: excluding first and excluding last house.|O(n)
+L|M|unique-paths|Unique Paths|Each cell gets paths from above plus left.|O(mn)
+L|M|unique-paths-ii|Unique Paths II|Use grid transitions but give blocked cells zero ways.|O(mn)
+L|M|minimum-path-sum|Minimum Path Sum|Add current cell cost to smaller of above and left.|O(mn)
+L|M|triangle|Triangle|Process bottom-up; add smaller child cost to each cell.|O(n²)
+L|M|minimum-falling-path-sum|Minimum Falling Path Sum|Add minimum among valid three cells above each cell.|O(n²)
+L|M|coin-change|Coin Change|dp[a]=1+min dp[a-coin]; unreachable states are infinity.|O(amount·coins)
+L|M|coin-change-ii|Coin Change II|Iterate coin types outermost then ascending amounts.|O(amount·coins)
+L|M|partition-equal-subset-sum|Partition Equal Subset Sum|If sum even, solve 0/1 subset toward half; iterate sums descending.|O(n·sum)
+L|M|target-sum|Target Sum|Count signed sums through a map or reduce to subset count.|O(n·sum)
+L|M|longest-increasing-subsequence|Longest Increasing Subsequence|Keep smallest possible tail for each length via lower bound.|O(n log n)
+L|M|longest-common-subsequence|Longest Common Subsequence|Match final chars or maximize after removing either final char.|O(mn)
+L|M|longest-palindromic-subsequence|Longest Palindromic Subsequence|Interval DP: match ends for +2, else drop one end.|O(n²)
+L|M|edit-distance|Edit Distance|For unequal ends, 1+min insert/delete/replace cost.|O(mn)
+L|M|word-break|Word Break|Reachable prefix plus dictionary word yields reachable new prefix.|O(n²·L) naive
+L|M|decode-ways|Decode Ways|Sum valid one-digit and two-digit decoding counts; handle zero.|O(n)
+L|M|combination-sum-iv|Combination Sum IV|For each total, sum ways ending with each available value.|O(target·n)
+L|M|best-time-to-buy-and-sell-stock-ii|Stock II|Sum positive adjacent differences.|O(n)
+L|M|best-time-to-buy-and-sell-stock-with-cooldown|Stock With Cooldown|Track holding, sold and rest states with cooldown transitions.|O(n)
+L|M|best-time-to-buy-and-sell-stock-with-transaction-fee|Stock With Fee|Track cash/hold; subtract fee from sale.|O(n)
+L|M|maximum-length-of-repeated-subarray|Maximum Length of Repeated Subarray|Extend matching contiguous DP states; reset on mismatch.|O(mn)
+L|H|distinct-subsequences|Distinct Subsequences|If chars match, add count using and skipping source char.|O(mn)
+L|H|burst-balloons|Burst Balloons|Interval DP chooses which balloon is burst last.|O(n³)
+L|H|regular-expression-matching|Regular Expression Matching|Prefix DP: * may skip preceding token or extend its match.|O(mn)
+L|H|wildcard-matching|Wildcard Matching|Prefix DP: ? consumes one; * consumes zero or another char.|O(mn)
+C|M|1634|Minimizing Coins|Bottom-up amount DP minimizes a previous amount plus one coin.|O(n·x)
+C|M|1637|Removing Digits|dp[x]=1+min dp[x-d] over nonzero digits d.|O(n log n)
+C|M|1638|Grid Paths|Count paths from above and left mod 1e9+7; blocked cells zero.|O(n²)
+C|M|1158|Book Shop|0/1 knapsack; iterate budget descending each book.|O(n·x)
+`);
+topic("Tries & advanced strings","⋔",10,"https://cp-algorithms.com/string/prefix-function.html",`
+L|M|implement-trie-prefix-tree|Implement Trie|Store child map and terminal flag at prefix nodes.|O(L)
+L|M|design-add-and-search-words-data-structure|Design Add and Search Words|Trie with wildcard recursion across present children.|O(alphabet^wildcards·L)
+L|M|replace-words|Replace Words|Insert roots into trie; stop at first terminal prefix.|O(total characters)
+L|M|maximum-xor-of-two-numbers-in-an-array|Maximum XOR of Two Numbers|Binary trie greedily selects opposite bits from most significant down.|O(32n)
+L|H|word-search-ii|Word Search II|DFS grid guided by trie, pruning missing prefixes.|O(mn·4^L) worst
+L|E|find-the-index-of-the-first-occurrence-in-a-string|Find First Occurrence in String|Build KMP prefix-function, scan text by fallback lengths.|O(n+m)
+L|E|repeated-substring-pattern|Repeated Substring Pattern|KMP period n-lps must divide n, with lps>0.|O(n)
+L|H|shortest-palindrome|Shortest Palindrome|KMP over s+delimiter+reversed s finds longest palindromic prefix.|O(n)
+C|M|1753|String Matching|Use KMP or Z algorithm to count overlapping matches.|O(n+m)
+`);
+topic("Range queries","▥",10,"https://cp-algorithms.com/data_structures/segment_tree.html",`
+L|E|range-sum-query-immutable|Range Sum Query — Immutable|Build prefix sums; subtract endpoints to answer queries.|O(1) query
+L|M|range-sum-query-mutable|Range Sum Query — Mutable|Fenwick or segment tree supports point updates and sums.|O(log n) operation
+L|H|count-of-smaller-numbers-after-self|Count of Smaller Numbers After Self|Coordinate compress; scan right-to-left counting lower ranks with Fenwick.|O(n log n)
+L|H|reverse-pairs|Reverse Pairs|Merge sort and count cross pairs with moving pointer before merge.|O(n log n)
+C|M|1646|Static Range Sum Queries|Precompute prefix sums and subtract query boundaries.|O(n+q)
+C|M|1648|Dynamic Range Sum Queries|Fenwick tree updates differences and returns prefix sums.|O(log n) query
+C|M|1649|Dynamic Range Minimum Queries|Segment tree stores minimum per segment; combine by min.|O(log n) query
+C|M|1651|Range Update Queries|Difference array in Fenwick tree; range additions edit two endpoints.|O(log n) query
+`);
+window.PROBLEMS=TOPICS.flatMap((t,ti)=>t.rows.trim().split("\n").map((r,i)=>{
+const [p,d,slug,title,approach,complexity]=r.split("|");
+return {id:p+"-"+slug,topic:ti,index:i,title,diff:d==="E"?"Easy":d==="M"?"Medium":"Hard",platform:p==="L"?"LeetCode":p==="H"?"HackerRank":"CSES",url:p==="L"?"https://leetcode.com/problems/"+slug+"/":p==="H"?"https://www.hackerrank.com/challenges/"+slug+"/problem":"https://cses.fi/problemset/task/"+slug+"/",approach,complexity,slug,core:(t.week<=8 && i<(ti===0?5:ti===1?5:ti===11?10:ti===14?12:8)) || (ti===16 && i<15)};
+}));
+
+</script>
+<script>/* Student planning, practice estimates and spaced review; pure and testable. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AlgoStudent=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const rows=[
+"solve-me-first simple-array-sum fizz-buzz:412 palindrome-number:9",
+"insertionsort2 merge-sorted-array:88 sort-an-array:912 sort-colors:75",
+"remove-duplicates-from-sorted-array:26 move-zeroes:283 missing-number:268 best-time-to-buy-and-sell-stock:121 majority-element:169 maximum-subarray:53 maximum-product-subarray:152 rotate-array:189 product-of-array-except-self:238 set-matrix-zeroes:73 rotate-image:48 merge-intervals:56 subarray-sum-equals-k:560 trapping-rain-water:42",
+"two-sum:1 contains-duplicate:217 valid-anagram:242 isomorphic-strings:205 group-anagrams:49 longest-consecutive-sequence:128 top-k-frequent-elements:347",
+"binary-search:704 search-insert-position:35 find-first-and-last-position-of-element-in-sorted-array:34 search-in-rotated-sorted-array:33 find-minimum-in-rotated-sorted-array:153 find-peak-element:162 search-a-2d-matrix:74 koko-eating-bananas:875 capacity-to-ship-packages-within-d-days:1011 median-of-two-sorted-arrays:4",
+"valid-palindrome:125 reverse-string:344 longest-common-prefix:14 roman-to-integer:13 reverse-words-in-a-string:151 longest-palindromic-substring:5",
+"two-sum-ii-input-array-is-sorted:167 squares-of-a-sorted-array:977 3sum:15 container-with-most-water:11 longest-substring-without-repeating-characters:3 longest-repeating-character-replacement:424 max-consecutive-ones-iii:1004 minimum-size-subarray-sum:209 minimum-window-substring:76",
+"fibonacci-number:509 powx-n:50 subsets:78 subsets-ii:90 permutations:46 combination-sum:39 generate-parentheses:22 word-search:79",
+"reverse-linked-list:206 middle-of-the-linked-list:876 merge-two-sorted-lists:21 linked-list-cycle:141 palindrome-linked-list:234 intersection-of-two-linked-lists:160 remove-nth-node-from-end-of-list:19 linked-list-cycle-ii:142 add-two-numbers:2 reorder-list:143",
+"valid-parentheses:20 implement-queue-using-stacks:232 min-stack:155 evaluate-reverse-polish-notation:150 daily-temperatures:739 next-greater-element-ii:503 online-stock-span:901 asteroid-collision:735 largest-rectangle-in-histogram:84",
+"single-number:136 number-of-1-bits:191 counting-bits:338 power-of-two:231",
+"assign-cookies:455 lemonade-change:860 jump-game:55 jump-game-ii:45 gas-station:134 non-overlapping-intervals:435 partition-labels:763",
+"binary-tree-inorder-traversal:94 binary-tree-preorder-traversal:144 binary-tree-postorder-traversal:145 maximum-depth-of-binary-tree:104 invert-binary-tree:226 diameter-of-binary-tree:543 binary-tree-level-order-traversal:102 lowest-common-ancestor-of-a-binary-tree:236 construct-binary-tree-from-preorder-and-inorder-traversal:105 binary-tree-maximum-path-sum:124",
+"search-in-a-binary-search-tree:700 insert-into-a-binary-search-tree:701 validate-binary-search-tree:98 kth-smallest-element-in-a-bst:230 delete-node-in-a-bst:450",
+"last-stone-weight:1046 kth-largest-element-in-a-stream:703 kth-largest-element-in-an-array:215 k-closest-points-to-origin:973 merge-k-sorted-lists:23",
+"find-if-path-exists-in-graph:1971 number-of-islands:200 flood-fill:733 rotting-oranges:994 01-matrix:542 clone-graph:133 course-schedule:207 course-schedule-ii:210 network-delay-time:743 redundant-connection:684",
+"climbing-stairs:70 min-cost-climbing-stairs:746 house-robber:198 house-robber-ii:213 unique-paths:62 unique-paths-ii:63 minimum-path-sum:64 coin-change:322 coin-change-ii:518 partition-equal-subset-sum:416 longest-increasing-subsequence:300 longest-common-subsequence:1143 edit-distance:72 word-break:139 decode-ways:91",
+"implement-trie-prefix-tree:208 design-add-and-search-words-data-structure:211","range-sum-query-immutable:303"
+];
+const priority=new Map(rows.flatMap((row,topic)=>row.split(" ").map((entry,rank)=>{const [slug,num]=entry.split(":");return [slug,{topic,rank,num:num||null}]})));
+const essentials=new Set("product-of-array-except-self merge-intervals subarray-sum-equals-k koko-eating-bananas lowest-common-ancestor-of-a-binary-tree network-delay-time course-schedule-ii edit-distance word-break 3sum longest-substring-without-repeating-characters daily-temperatures reverse-linked-list coin-change number-of-islands".split(" "));
+const prereq=[[],[0],[0],[2],[2,1],[0],[2,3],[0],[0],[2],[0],[1,2],[7],[12],[2],[9,12,14],[7,2],[5,3],[2]];
+const topicsResources=[
+"https://docs.python.org/3/tutorial/","https://visualgo.net/en/sorting","https://www.geeksforgeeks.org/dsa/array-data-structure/","https://visualgo.net/en/hashtable","https://cp-algorithms.com/num_methods/binary_search.html","https://www.geeksforgeeks.org/dsa/string-data-structure/","https://usaco.guide/silver/two-pointers","https://usaco.guide/bronze/complete-rec","https://visualgo.net/en/list","https://visualgo.net/en/list","https://cp-algorithms.com/algebra/bit-manipulation.html","https://usaco.guide/silver/greedy-sorting","https://visualgo.net/en/bst","https://visualgo.net/en/bst","https://visualgo.net/en/heap","https://visualgo.net/en/dfsbfs","https://usaco.guide/gold/intro-dp","https://visualgo.net/en/suffixtree","https://usaco.guide/silver/prefix-sums"
+];
+const statusLabels={new:"Not started",attempted:"Attempted",assisted:"Solved with help",independent:"Solved independently",mastered:"Mastered",legacy:"Solved (unrated)"};
+const localDay=d=>{d=new Date(d);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+function addDays(day,n){const d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n);return localDay(d)}
+const defaultProfile=(today=localDay(new Date()))=>({skill:"beginner",language:"Python",minutes:60,days:6,start:today,weeks:8,known:[]});
+const isProfile=p=>p&&["beginner","familiar","intermediate"].includes(p.skill)&&["Python","C++","C","Java"].includes(p.language)&&Number.isInteger(p.minutes)&&p.minutes>=15&&p.minutes<=240&&Number.isInteger(p.days)&&p.days>=2&&p.days<=7&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=26&&/^\d{4}-\d{2}-\d{2}$/.test(p.start)&&Number.isFinite(Date.parse(p.start+"T12:00:00"))&&Array.isArray(p.known)&&p.known.every(t=>Number.isInteger(t)&&t>=0&&t<19);
+function estimate(p,skill="familiar"){const base=p.diff==="Easy"?20:p.diff==="Medium"?35:55;return Math.ceil(base*(skill==="beginner"?1.25:skill==="intermediate"?.85:1)/5)*5}
+function status(p,store){return store.get("study",p.id)?.level||(store.has("solved",p.id)?"legacy":"new")}
+function done(p,store){return ["assisted","independent","mastered","legacy"].includes(status(p,store))}
+function needsReview(p,store,today){const r=store.get("review",p.id);return store.has("revision",p.id)||!!r&&r.due<=today||!r&&store.has("solved",p.id)&&status(p,store)==="legacy"}
+function dueDate(previous,rating,today){const step=rating==="again"?0:rating==="hard"?Math.max(0,(previous?.step||0)-1):Math.min(4,(previous?.step??-1)+(rating==="easy"?2:1));return {step,due:addDays(today,[1,3,7,14,30][step]),rating,count:(previous?.count||0)+1,last:today}}
+function core(p){return priority.has(p.slug)}
+function priorityReason(p){const x=priority.get(p.slug);return !x?"Extension practice":essentials.has(p.slug)?"High-signal transferable interview pattern":x.rank<2?"Foundational pattern or prerequisite":"Broadens practice across common variations"}
+const extraReferences=new Map("relative-sort-array:1122 remove-element:27 max-consecutive-ones:485 spiral-matrix:54 next-permutation:31 insert-interval:57 find-the-duplicate-number:287 first-missing-positive:41 intersection-of-two-arrays:349 ransom-note:383 continuous-subarray-sum:523 first-bad-version:278 sqrtx:69 search-in-rotated-sorted-array-ii:81 single-element-in-a-sorted-array:540 minimum-number-of-days-to-make-m-bouquets:1482 split-array-largest-sum:410 rotate-string:796 string-to-integer-atoi:8 string-compression:443 decode-string:394 4sum:18 permutation-in-string:567 fruit-into-baskets:904 sliding-window-maximum:239 permutations-ii:47 combination-sum-ii:40 letter-combinations-of-a-phone-number:17 palindrome-partitioning:131 n-queens:51 sudoku-solver:37 remove-linked-list-elements:203 odd-even-linked-list:328 sort-list:148 copy-list-with-random-pointer:138 reverse-nodes-in-k-group:25 implement-stack-using-queues:225 next-greater-element-i:496 remove-k-digits:402 sum-of-subarray-minimums:907 maximal-rectangle:85 reverse-bits:190 hamming-distance:461 single-number-ii:137 single-number-iii:260 bitwise-and-of-numbers-range:201 count-primes:204 minimum-number-of-arrows-to-burst-balloons:452 hand-of-straights:846 valid-parenthesis-string:678 candy:135 same-tree:100 symmetric-tree:101 balanced-binary-tree:110 binary-tree-zigzag-level-order-traversal:103 binary-tree-right-side-view:199 path-sum-ii:113 flatten-binary-tree-to-linked-list:114 count-complete-tree-nodes:222 serialize-and-deserialize-binary-tree:297 minimum-absolute-difference-in-bst:530 convert-sorted-array-to-binary-search-tree:108 lowest-common-ancestor-of-a-binary-search-tree:235 binary-search-tree-iterator:173 recover-binary-search-tree:99 task-scheduler:621 reorganize-string:767 find-k-pairs-with-smallest-sums:373 find-median-from-data-stream:295 max-area-of-island:695 surrounded-regions:130 number-of-provinces:547 is-graph-bipartite:785 cheapest-flights-within-k-stops:787 path-with-minimum-effort:1631 accounts-merge:721 min-cost-to-connect-all-points:1584 word-ladder:127 critical-connections-in-a-network:1192 triangle:120 minimum-falling-path-sum:931 target-sum:494 longest-palindromic-subsequence:516 combination-sum-iv:377 best-time-to-buy-and-sell-stock-ii:122 best-time-to-buy-and-sell-stock-with-cooldown:309 best-time-to-buy-and-sell-stock-with-transaction-fee:714 maximum-length-of-repeated-subarray:718 distinct-subsequences:115 burst-balloons:312 regular-expression-matching:10 wildcard-matching:44 replace-words:648 maximum-xor-of-two-numbers-in-an-array:421 word-search-ii:212 find-the-index-of-the-first-occurrence-in-a-string:28 repeated-substring-pattern:459 shortest-palindrome:214 range-sum-query-mutable:307 count-of-smaller-numbers-after-self:315 reverse-pairs:493".split(" ").map(x=>x.split(":")));
+function reference(p){const id=priority.get(p.slug)?.num||extraReferences.get(p.slug);return p.platform==="LeetCode"&&id?"https://walkccc.me/LeetCode/problems/"+id+"/":null}
+function ordered(problems,profile){return problems.filter(p=>core(p)&&p.id!=="C-1643").sort((a,b)=>{const x=priority.get(a.slug),y=priority.get(b.slug);const band=p=>p.topic===0||p.topic===1?0:p.topic<=6?1:p.topic<=11?2:p.topic<=15?3:4;return band(a)-band(b)||Number(profile.known.includes(a.topic))-Number(profile.known.includes(b.topic))||a.topic-b.topic||x.rank-y.rank})}
+function schedule(problems,profile){
+ const list=ordered(problems,profile),budget=Math.floor(profile.minutes*.8), slots=[];
+ for(let w=0;w<profile.weeks;w++)for(let d=0;d<profile.days-1;d++)slots.push({day:addDays(profile.start,w*7+d),week:w+1,minutes:0,items:[]});
+ const total=slots.length*budget, favored=list.slice().sort((a,b)=>{
+ const weight=p=>{const x=priority.get(p.slug);return (profile.known.includes(p.topic)?100:0)+(x.rank===0?0:essentials.has(p.slug)?12:x.rank===1?8:20+x.rank)+(p.diff==="Hard"?15:0)};
+ return weight(a)-weight(b)||list.indexOf(a)-list.indexOf(b)
+ });
+ let used=0;const selected=new Set();for(const p of favored){const cost=estimate(p,profile.skill);if(used+cost<=total){selected.add(p.id);used+=cost}}
+ const planned=list.filter(p=>selected.has(p.id));let slot=0;for(const p of planned){let left=estimate(p,profile.skill);while(left>0&&slot<slots.length){const s=slots[slot],part=Math.min(left,budget-s.minutes);if(part>0){s.items.push({id:p.id,minutes:part});s.minutes+=part;left-=part}if(s.minutes>=budget)slot++}}
+ return {slots,selected:[...selected],total,used,unplanned:list.length-selected.size,end:addDays(profile.start,profile.weeks*7-1),budget}
+}
+function todayQueue(problems,store,profile,today){const plan=schedule(problems,profile),map=new Map(problems.map(p=>[p.id,p])),seen=new Set(),items=[],review=problems.filter(p=>needsReview(p,store,today)).sort((a,b)=>(store.get("review",a.id)?.due||"").localeCompare(store.get("review",b.id)?.due||""));const reviewBudget=Math.max(5,Math.floor(profile.minutes*.2)),due=review.slice(0,Math.max(1,Math.floor(reviewBudget/10)));let remain=Math.max(0,profile.minutes-(due.length?Math.min(reviewBudget,due.length*10):0));
+ for(const s of plan.slots)if(s.day<=today)for(const it of s.items){const p=map.get(it.id);if(!p||done(p,store)||seen.has(p.id)||store.get("defer",p.id)===today)continue;seen.add(p.id);if(remain<=0)break;const m=Math.min(remain,estimate(p,profile.skill));items.push({p,minutes:m,overdue:s.day<today});remain-=m}
+ return {plan,items,due,otherDue:review.length-due.length,reviewBudget,remaining:remain}
+}
+function mockQuestions(problems,count,skill,seed=Date.now()){const eligible=problems.filter(p=>core(p)&&p.topic>1&&p.diff!=="Hard"),pool=eligible.slice();let n=seed>>>0;const random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}let selected=[],used=new Set();for(const p of pool){if(used.has(p.topic)||skill==="beginner"&&selected.length===0&&p.diff!=="Easy")continue;selected.push(p.id);used.add(p.topic);if(selected.length>=count)break}return selected}
+return {priority,core,priorityReason,reference,estimate,defaultProfile,isProfile,localDay,addDays,statusLabels,status,done,needsReview,dueDate,prereq,topicsResources,schedule,todayQueue,mockQuestions};
+});
+
+</script>
+<script>/* Original coaching prompts. Written implementations are linked separately, only on reveal. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AlgoEditorial=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const raw=`
+two-sum|What must be true of the number paired with the current value?|For each x, look for target-x among items already visited.|[2,7,11,15], target 9: after 2, visiting 7 finds its complement. Never reuse the same index.
+product-of-array-except-self|Can you compute the contribution of everything on either side separately?|For position i, combine products strictly before and strictly after i. Avoid division, especially when zeros appear.|[1,2,3,4] gives [24,12,8,6]. [0,2,3] gives [6,0,0]; two zeros make every result zero.
+merge-intervals|When can two intervals be replaced by one without changing their union?|Sort beginnings; compare the next start against the last merged end.|[[1,3],[2,6],[8,10]] becomes [[1,6],[8,10]]. Touching endpoints merge; nested intervals must not shrink the end.
+subarray-sum-equals-k|Express a contiguous sum as the difference of two running totals.|How many earlier prefix totals equal the current total minus k? Count occurrences, including prefix zero.|[1,1,1], k=2 has two matches. Negative elements invalidate a conventional positive-only sliding window.
+koko-eating-bananas|If a speed works, will any greater speed also work?|Sum ceilings of pile/speed to design a yes/no feasibility test; find the smallest feasible speed.|[3,6,7,11], h=8: speed 4 takes 1+2+2+3=8 hours. Round up each pile, not the total.
+lowest-common-ancestor-of-a-binary-tree|What can a subtree tell its parent about whether it contains either target?|If targets appear in different child subtrees, their split point is the answer. A target node may itself be ancestor.|Root 3 has children 5,1. LCA(5,1)=3; LCA(5,descendant of 5)=5. Do not assume BST ordering.
+network-delay-time|Which node's current shortest arrival estimate can safely become final next?|Relax outgoing edges from the smallest tentative distance; discard stale queue entries.|Edges 2→1(1), 2→3(1), 3→4(1), start 2 gives 2. Return -1 if any node is unreachable; nonnegative weights required.
+course-schedule-ii|Which courses have no remaining prerequisites?|Maintain incoming-edge counts; remove an available course and decrement its dependents.|2 courses with prerequisite [1,0] produce [0,1]. A cycle leaves unprocessed nodes, so return [].
+course-schedule|How can you tell if every course can eventually become available?|Try removing all zero-prerequisite courses; if some remain, a cycle blocks them.|0→1→0 cannot finish. Disconnected components must also be processed.
+edit-distance|Imagine solving the problem for shorter prefixes first.|Compare last characters. If unequal, consider deleting, inserting, or replacing, each costing one.|horse→ros takes 3 operations. Empty prefix distances equal the length of the other prefix.
+word-break|Can the string be divided at a position that was already reachable?|dp[i] is true if some earlier reachable j forms a dictionary word s[j:i].|leetcode with {leet,code} is true. Repeated words are allowed; a nonempty word must advance the boundary.
+reverse-linked-list|How do you avoid losing the remaining list when changing a link?|Save the next pointer before pointing the current node to the previous one.|1→2→3 becomes 3→2→1. Test empty and one-node lists.
+maximum-subarray|Does a negative running total help a future subarray?|At each index choose whether to extend the previous best ending here or start fresh.|[-2,1,-3,4,-1,2,1,-5,4] gives 6. Initialize with an element, not zero, for all-negative arrays.
+maximum-product-subarray|Why can a negative product become useful later?|Maintain both the maximum and minimum product ending at each index.|[-2,3,-4] yields 24. Zero resets products; multiplying by a negative swaps extrema.
+best-time-to-buy-and-sell-stock|What information from earlier days is sufficient to evaluate today's sale?|Keep the cheapest earlier purchase and compare today's profit to the best so far.|[7,1,5,3,6,4] yields 5. Decreasing prices give 0.
+majority-element|Can canceling two different votes change a strict majority?|Use a candidate and count; zero count means choose a new candidate.|[2,2,1,1,1,2,2] yields 2. The method assumes the majority exists; otherwise verify.
+binary-search|What interval still could contain the answer after each comparison?|Compare midpoint, discard the impossible half, and update boundaries so the interval shrinks.|[-1,0,3,5,9,12], target 9 gives index 4. Handle absent values and empty intervals.
+search-in-rotated-sorted-array|Even after rotation, what can you say about at least one half?|Find the sorted half, check whether target belongs there, otherwise search the other half.|[4,5,6,7,0,1,2], target 0 gives 4. Distinct values make the sorted-half rule unambiguous.
+minimum-window-substring|When does a substring contain all required character multiplicities?|Expand until counts meet all requirements, then shrink while still valid.|ADOBECODEBANC, ABC → BANC. Duplicates in the target require matching counts, not only membership.
+longest-substring-without-repeating-characters|What makes a window no longer valid?|Move its left boundary until the newly included duplicate is gone, then update maximum length.|abcabcbb gives 3. Empty string gives 0; avoid moving the left pointer backward.
+3sum|What changes if you fix one value and sort the rest?|Use two endpoints to find the complementary pair; skip equal values after finding a triple.|[-1,0,1,2,-1,-4] gives [-1,-1,2] and [-1,0,1]. Skip duplicates without removing valid repeated values.
+container-with-most-water|Which endpoint limits the amount held?|Move the shorter boundary; moving the taller one cannot increase height beyond the shorter limit.|[1,8,6,2,5,4,8,3,7] has area 49. Width is index difference, not element count.
+trapping-rain-water|How much water can sit above an individual bar?|The smaller of the tallest bars on either side limits water. Track two boundaries.|[0,1,0,2] traps 1. Empty or monotonic arrays trap zero.
+valid-anagram|Does order matter, or just character multiplicities?|Compare character counts, not the distinct sets alone.|anagram/nagaram true; aab/abb false. Check lengths first.
+group-anagrams|What representation is identical for any rearrangement?|Use a sorted character tuple or a fixed alphabet count tuple as a dictionary key.|eat,tea,ate share a key. Empty strings group together.
+longest-consecutive-sequence|Which elements can begin a maximal chain?|Start counting only when x-1 is absent; then walk x+1, x+2, ... until missing.|[100,4,200,1,3,2] gives 4. Duplicates must not inflate length.
+valid-parentheses|What must match the next closing bracket?|Remember unmatched opening brackets in last-in-first-out order.|({[]}) is valid; ([)] is not. Reject closers on an empty stack and leftover openers.
+daily-temperatures|Which past days are still waiting for a warmer day?|Keep unresolved indices with decreasing temperatures; the current warmer day resolves them.|[73,74,75,71,69,72,76,73] → [1,1,4,2,1,1,0,0]. Equal temperatures are not warmer.
+largest-rectangle-in-histogram|For a given bar, how far can its height extend?|Find nearest lower bars on each side or pop when a smaller bar arrives; calculate width between boundaries.|[2,1,5,6,2,3] gives 10. Flush remaining bars at the end; handle repeated heights.
+number-of-islands|How can you avoid counting the same connected land twice?|On encountering unvisited land, traverse its connected component and mark every reached cell.|110/010/001 has two islands using four-direction movement. Diagonals do not connect.
+rotting-oranges|Can many starting locations spread at once?|Enqueue all rotten oranges initially, then process each wave as one minute.|[[2,1,1],[1,1,0],[0,1,1]] takes 4. Unreachable fresh oranges yield -1; no fresh ones yields 0.
+climbing-stairs|What was the last move onto step n?|Combine ways to reach n-1 and n-2; use small base cases.|n=4 has 5 ways. Only the two previous counts are needed.
+house-robber|What two choices are possible at each house?|Take it plus best two houses back, or skip it and keep best one house back.|[2,7,9,3,1] gives 12. Adjacent houses cannot both be picked.
+coin-change|For an amount a, what might the last coin be?|Use the best reachable a-c and add one, minimizing over coins. Mark impossible amounts infinity.|[1,2,5], amount 11 gives 3. [2], amount 3 gives -1.
+coin-change-ii|What prevents counting the same coin combination in different orders?|Iterate coin types outside the amount loop; accumulate counts using the current or earlier coin types.|[1,2,5], amount 5 gives 4 combinations. Amount zero has one empty combination.
+longest-increasing-subsequence|What information about previous smaller values determines the best ending here?|Track the best subsequence ending at i; for faster computation keep the minimum tail of each length.|[10,9,2,5,3,7,101,18] gives 4. Equal values do not extend a strictly increasing sequence.
+longest-common-subsequence|What happens when the last elements of two prefixes agree?|Match equal characters and move both back; otherwise try skipping either last character.|abcde and ace give 3. Contiguous matching is not required.
+implement-trie-prefix-tree|What do words with a shared prefix have in common structurally?|Use one edge per character and mark terminal nodes separately from prefix roots.|Insert apple: search app false, startsWith app true; insert app then search app true.
+merge-k-sorted-lists|Which values are candidates for the next smallest item?|Only the current head of each nonempty list can be next; replace the selected head with its successor.|[[1,4,5],[1,3,4],[2,6]] merges sorted. Tie handling must not compare node objects in Python heaps.
+top-k-frequent-elements|How does frequency, rather than value magnitude, determine selection?|Count first; use frequency buckets or a heap limited to k entries.|[1,1,1,2,2,3], k=2 gives 1,2 in any allowed order.
+validate-binary-search-tree|Is comparing a node to only its immediate children enough?|Pass lower and upper bounds through each subtree; require strict bounds.|A right subtree containing a value smaller than the root is invalid even if local parent comparisons pass.
+partition-equal-subset-sum|What total must one half contain?|If total is even, check whether any subset reaches half. Update 1-D possibilities backward.|[1,5,11,5] true. [1,2,3,5] false. Backward update avoids using an item twice.
+jump-game|Which farthest reachable position have you discovered so far?|If i is reachable, extend reach to max(reach,i+nums[i]); stop if i exceeds reach.|[2,3,1,1,4] true; [3,2,1,0,4] false.
+search-a-2d-matrix|Can the matrix behave like a sorted linear array?|Translate virtual midpoint to row and column with division and remainder.|[[1,3,5],[7,9,11]], target 9 true. Check the matrix dimensions before indexing.
+rotate-image|How can a clockwise rotation be decomposed into simpler index swaps?|Transpose across the diagonal, then reverse each row.|[[1,2],[3,4]] becomes [[3,1],[4,2]]. In-place square matrix; don't overwrite unmatched values.
+set-matrix-zeroes|How can you remember which rows and columns need zeroing before modifying the input?|Use row and column flags; first row and column can store flags if their own state is saved separately.|[[1,1,1],[1,0,1]] becomes [[1,0,1],[0,0,0]]. Do marking before zeroing.
+subsets|What two possibilities exist for each distinct element?|Choose it or skip it, tracking the current selection; copy when emitting.|[1,2] yields [],[1],[2],[1,2]. Do not store mutable path references.
+word-search|Can you take a step in the grid without reusing a cell on the current path?|Try only matching neighbors; mark a cell during recursion then restore it on backtrack.|[['A','B'],['C','D']] contains ABD; ABA would reuse a cell and fails.
+`;
+const extra=
+"solve-me-first|What arithmetic operation is requested?|Keep input parsing separate from output.|2 and 3 produce 5.\nsimple-array-sum|What value should the running total start at?|Add one value at a time, with the invariant that the total equals the processed prefix.|[1,2,3] gives 6.\nfizz-buzz|Which divisibility cases can overlap?|Handle multiples of both 3 and 5 before either individual case.|15 prints FizzBuzz; 3 prints Fizz.\npalindrome-number|What makes a number read symmetrically?|Compare digits from opposite ends or reverse part of the digits.|121 true, -121 false, 10 false.\ninsertionsort2|How would you insert one card into a sorted hand?|Maintain a sorted prefix and shift larger elements before inserting.|[1,4,3,2] sorts to [1,2,3,4]; output each required intermediate row.\nmerge-sorted-array|Which end has room to write without losing unread input?|Compare the largest remaining values from both arrays.|[1,2,3,0,0,0] plus [2,5,6] yields [1,2,2,3,5,6].\nsort-an-array|What happens when you split into smaller sorted parts?|Merge sorted halves by repeatedly choosing the smaller front element.|[5,2,3,1] becomes [1,2,3,5]. Account for duplicates.\nsort-colors|Can you partition into three regions without general-purpose sorting?|Track the boundaries for 0s, 1s and 2s; recheck elements swapped from the right.|[2,0,2,1,1,0] becomes [0,0,1,1,2,2].\nremove-duplicates-from-sorted-array|Where do equal values occur in a sorted array?|Write a distinct element only when it differs from the last kept one.|[0,0,1,1,2] returns 3 with prefix [0,1,2].\nmove-zeroes|Which relative ordering must be preserved?|Keep a write position for the next nonzero value; fill the unoccupied tail.|[0,1,0,3,12] becomes [1,3,12,0,0].\nmissing-number|What cancels between the expected and actual values?|Use a sum difference or XOR; each matching value should cancel.|[3,0,1] gives 2.\nrotate-array|Where should the value at index i land after k steps?|Reduce k modulo n and derive index mapping. Consider reversing ranges.|[1,2,3,4,5], k=2 becomes [4,5,1,2,3].\ncontains-duplicate|How do you detect a value encountered before?|Keep a collection for membership; stop when the value already exists.|[1,2,3,1] true; [1,2,3,4] false.\nisomorphic-strings|Does each character map consistently and exclusively?|Check both directions of the mapping.|egg/add true; foo/bar false; ab/aa false.\nsearch-insert-position|What boundary represents the first legal insertion index?|Find the first index whose value is at least target.|[1,3,5,6], target 2 gives 1; target 7 gives 4.\nfind-first-and-last-position-of-element-in-sorted-array|How could you find a boundary even when many values equal target?|Perform two binary searches for the lower and upper bounds.|[5,7,7,8,8,10], target 8 gives [3,4]; absent target gives [-1,-1].\nfind-minimum-in-rotated-sorted-array|Where is the drop in a rotated increasing list?|Compare mid with the right boundary and retain the half containing the minimum.|[3,4,5,1,2] gives 1; unrotated array also works.\nfind-peak-element|What direction leads uphill from midpoint?|Compare mid and mid+1; move toward the larger neighbor.|[1,2,3,1] gives index 2. A valid peak may be at an endpoint.\ncapacity-to-ship-packages-within-d-days|If a capacity works, do all larger capacities work?|Simulate days with ordered packages; search between heaviest package and total weight.|[1,2,3,1,1], days 4 gives 3.\nmedian-of-two-sorted-arrays|Can you locate a partition with equal-sized left and right halves?|Choose a cut in the shorter array and derive the other; compare crossing boundary values.|[1,3] and [2] give 2; [1,2] and [3,4] give 2.5.\nvalid-palindrome|What characters actually participate in comparison?|Move from each end, skip non-alphanumeric characters and compare case-insensitively.|\"A man, a plan, a canal: Panama\" is valid.\nreverse-string|Which pair of indices must swap?|Move inward from both ends until the pointers meet.|[\"h\",\"i\"] becomes [\"i\",\"h\"] in place.\nlongest-common-prefix|When does a prefix stop being common?|Compare all strings at each position until any mismatch or end.|flower, flow, flight gives fl.\nroman-to-integer|When is a Roman numeral subtracted rather than added?|Compare each symbol to the following symbol; subtract smaller-before-larger.|IV=4; MCMXCIV=1994.\nreverse-words-in-a-string|What counts as a word despite extra spaces?|Split into nonempty words, reverse word order, join with single spaces.|\"  hello   world  \" becomes \"world hello\".\nlongest-palindromic-substring|Where can the center of a palindrome be?|Expand around odd and even centers while characters agree.|babad gives bab or aba; cbbd gives bb.\ntwo-sum-ii-input-array-is-sorted|How does sorted order suggest which pointer should move?|If the pair sum is too small, move left forward; otherwise right backward.|[2,7,11,15], target 9 returns [1,2] using 1-based indices.\nsquares-of-a-sorted-array|Which endpoints can yield the greatest square?|Compare absolute values at the two ends and fill the output from its end.|[-4,-1,0,3,10] gives [0,1,9,16,100].\nlongest-repeating-character-replacement|How many edits does a window need to become identical?|Subtract its most frequent character count from its length; shrink when edits exceed k.|AABABBA, k=1 gives 4.\nmax-consecutive-ones-iii|What limits a valid window?|Count zeros; advance left while there are more than k zeros.|[1,1,0,0,1,1,1], k=1 gives 4.\nminimum-size-subarray-sum|When can you safely remove the left value to shorten a solution?|Expand until sum reaches target, then shrink while it remains sufficient.|[2,3,1,2,4,3], target 7 gives 2. Positive values matter.\nfibonacci-number|How do two smaller terms produce the next term?|Use base values F(0)=0 and F(1)=1; keep only necessary prior results.|F(6)=8.\npowx-n|How can you halve the number of multiplications?|Square the half-power; handle odd exponents and reciprocal for negatives.|2^-3 = 0.125. Exponent zero returns 1.\nsubsets-ii|Why can different selections produce the same subset?|Sort first and skip equal choices at the same recursion depth.|[1,2,2] gives six distinct subsets.\npermutations|What is still available after choosing a value?|Track used positions; undo the choice before exploring siblings.|[1,2,3] has 6 distinct orders.\ncombination-sum|When may a candidate be reused?|Keep start index nondecreasing to avoid permutations; stop when remaining target is negative.|[2,3,6,7], target 7 gives [2,2,3] and [7].\ngenerate-parentheses|When is it legal to add a closing bracket?|Only close if there is an unmatched opening bracket; cap opens at n.|n=2 gives (()) and ()().\nmiddle-of-the-linked-list|How could one pointer travel twice as fast?|Advance slow by one and fast by two; stop when fast reaches the end.|For 1→2→3→4, return node 3.\nmerge-two-sorted-lists|Which of the current heads must come next?|Move only the selected list pointer; append any remaining suffix.|1→3 and 2→4 merge to 1→2→3→4.\nlinked-list-cycle|What happens when two walkers run at different speeds on a loop?|Move pointers by one and two steps; meeting implies a cycle.|A tail pointing to an earlier node creates a cycle; a null tail does not.\npalindrome-linked-list|How can you compare the two halves without an extra array?|Find the middle, reverse the second half, and compare pairs.|1→2→2→1 true; 1→2 false. Restore links if required.\nintersection-of-two-linked-lists|How can both pointers traverse equal total distances?|At the end of one list, switch to the other's head.|Shared node identity matters, not equal node values.\nremove-nth-node-from-end-of-list|How can you maintain a gap of n positions?|Use a dummy head and two pointers so the trailing pointer stops before the removal.|1→2→3→4→5, n=2 yields 1→2→3→5.\nlinked-list-cycle-ii|After two pointers meet, how can you recover the entry?|Reset one pointer to head; move both one step at a time.|Their second meeting is the cycle entry, not necessarily the first meeting point.\nadd-two-numbers|What data carries from one digit position to the next?|Sum matching nodes and carry, append remainder modulo 10, carry quotient.|2→4→3 plus 5→6→4 = 7→0→8.\nreorder-list|Which nodes should alternate?|Split in the middle, reverse second half, weave without losing links.|1→2→3→4 becomes 1→4→2→3; terminate the list.\nimplement-queue-using-stacks|How can reversing insertion order make the oldest item available?|Transfer the input stack to the output stack only when output is empty.|push 1,2 then pop gives 1; peek gives 2.\nmin-stack|What extra information makes minimum retrieval constant-time?|Store the minimum so far alongside values or in a separate stack.|Push -2,0,-3; getMin=-3; pop; getMin=-2.\nevaluate-reverse-polish-notation|When an operator appears, where are its operands?|Pop right operand first, then left; compute and push result.|2 1 + 3 * gives 9. Division truncates toward zero.\nnext-greater-element-ii|How can the scan wrap around without duplicating output?|Scan modulo n twice, keeping unresolved indices from the initial pass.|[1,2,1] gives [2,-1,2].\nonline-stock-span|Which previous prices can be safely skipped?|Combine spans of prices no greater than today's price.|100,80,60,70,60,75,85 gives 1,1,1,2,1,4,6.\nasteroid-collision|Which directions can actually collide?|Resolve a negative incoming asteroid against positive survivors; compare sizes until stable.|[5,10,-5] gives [5,10]; [8,-8] gives [].\nsingle-number|What happens when a number is XORed with itself?|XOR all values; repeated pairs cancel.|[4,1,2,1,2] gives 4.\nnumber-of-1-bits|How can you remove one set bit at a time?|Use n & (n-1) and count until zero.|1011 in binary has 3 set bits.\ncounting-bits|Can the answer for a number reuse a smaller number?|Use bits[i>>1]+(i&1) or clear the least significant set bit.|n=5 yields [0,1,1,2,1,2].\npower-of-two|How many set bits do positive powers of two have?|Require n>0 and check that clearing the lowest set bit yields zero.|16 true, 12 false, 0 false.\nassign-cookies|Which child should receive the smallest adequate cookie?|Sort greed and sizes; allocate the smallest satisfying cookie.|g=[1,2,3], s=[1,1] satisfies one child.\nlemonade-change|Which bills preserve the greatest flexibility for future change?|For a twenty, prefer a ten plus a five over three fives.|[5,5,5,10,20] true; [5,5,10,10,20] false.\njump-game-ii|How far can you reach within the current number of jumps?|Track the farthest reach across the current range; commit a jump when the range ends.|[2,3,1,1,4] needs 2 jumps.\ngas-station|What does a failed segment tell you about starts inside it?|Check total gas against total cost; reset the candidate after the running balance becomes negative.|[1,2,3,4,5], costs [3,4,5,1,2] gives index 3.\nnon-overlapping-intervals|Which surviving interval leaves maximum room for future intervals?|Sort by end time and retain compatible intervals with earliest finish.|[[1,2],[2,3],[3,4],[1,3]] removes 1.\npartition-labels|When may a partition end without splitting a future occurrence?|Find each character's final occurrence; extend current end to cover all encountered characters.|ababcbacadefegdehijhklij gives [9,7,8].\nbinary-tree-inorder-traversal|Which visit order puts the root between its subtrees?|Recurse left, visit node, recurse right.|Tree 1 with right 2 and 2's left 3 yields [1,3,2].\nbinary-tree-preorder-traversal|When should the root be emitted?|Visit root before left and right subtrees.|Tree root 1, children 2,3 yields [1,2,3].\nbinary-tree-postorder-traversal|Which visit order waits for both children?|Visit left, then right, then root.|Root 1, children 2,3 gives [2,3,1].\nmaximum-depth-of-binary-tree|How does root depth relate to its deeper subtree?|Empty depth is zero; return 1 plus maximum child depth.|A three-node chain has depth 3.\ninvert-binary-tree|What local swap inverts the tree?|Swap left and right for every node recursively or iteratively.|Root 1 with children 2 and 3 becomes root 1 with children 3 and 2.\ndiameter-of-binary-tree|What is the longest path through a given node?|Combine left and right subtree heights; track a global maximum over nodes.|Root with two leaves has diameter 2 edges, not 3 nodes.\nbinary-tree-level-order-traversal|How can you preserve the boundary between levels?|Use a queue and process exactly the current queue size for each level.|Root 1 with children 2,3 gives [[1],[2,3]].\nconstruct-binary-tree-from-preorder-and-inorder-traversal|Which ordering identifies the subtree root and its boundary?|First preorder item is root; split inorder around it and recurse on matching ranges.|Preorder [3,9,20,15,7], inorder [9,3,15,20,7] gives root 3.\nbinary-tree-maximum-path-sum|What may a parent extend, and what can a global path combine?|Return one best downward branch; update maximum with both positive branches.|[-10,9,20,null,null,15,7] gives 42. All-negative trees still need a node.\nsearch-in-a-binary-search-tree|Which child can contain the key?|Use BST ordering to descend left or right until equal or null.|Root 4 with lower child 2: search 2 returns that subtree.\ninsert-into-a-binary-search-tree|Where can a new value go without breaking order?|Descend according to comparisons until reaching an empty child.|Insert 5 into root 4 with right 7: attaches left of 7.\ndelete-node-in-a-bst|How many cases depend on the number of children?|For two children replace node with a successor or predecessor, then remove that replacement node.|Deleting root from [5,3,6,2,4,null,7] still requires valid BST ordering.\nkth-smallest-element-in-a-bst|Which traversal produces sorted keys?|Count inorder visits and stop at k.|Inorder [1,2,3,4], k=3 gives 3.\nlast-stone-weight|Which two elements are selected repeatedly?|Maintain access to highest weights; insert the positive difference.|[2,7,4,1,8,1] ends at 1.\nkth-largest-element-in-a-stream|How many largest values must you retain?|Keep a min-heap of size k, whose smallest item is kth largest.|k=3, values [4,5,8,2], add 3 gives 4.\nkth-largest-element-in-an-array|Is complete sorting necessary?|Keep k largest observed items in a min-heap or use selection.|[3,2,1,5,6,4], k=2 gives 5.\nk-closest-points-to-origin|Can you compare distances without a square root?|Rank squared distances; retain the k smallest.|[[1,3],[-2,2]], k=1 gives [-2,2].\nfind-if-path-exists-in-graph|How can you explore connected nodes without revisiting them?|Build adjacency and traverse from source, tracking visited vertices.|Edges 0-1 and 1-2 mean 0 can reach 2.\nflood-fill|Which neighbors should change color?|Remember the original color; traverse only matching connected cells.|Change the connected component containing the start, not disconnected same-color cells.\n01-matrix|Could all nearest-zero searches share work?|Start BFS from every zero together, assigning increasing distances.|[[0,0,0],[0,1,0],[1,1,1]] gives [[0,0,0],[0,1,0],[1,2,1]].\nclone-graph|How do you copy a node once when cycles exist?|Map original nodes to clones before traversing neighbors.|Two nodes connected both ways must refer to cloned nodes, not originals.\nredundant-connection|When does adding an edge create a cycle?|If endpoints already belong to the same component, the edge is redundant.|[[1,2],[1,3],[2,3]] returns [2,3].\nmin-cost-climbing-stairs|What are the cheapest ways to arrive at the next step?|Choose from one or two prior steps, adding the cost of stepping from them.|[10,15,20] gives 15; reaching the top costs no extra step.\nhouse-robber-ii|What conflict does the circular arrangement add?|Solve independently excluding the first and excluding the last house.|[2,3,2] gives 3; single-house case needs special handling.\nunique-paths|Where could the final move into a grid cell come from?|Add paths from above and left; boundary cells have one path.|3 by 7 grid has 28 paths.\nunique-paths-ii|How should obstacles change the recurrence?|Set blocked cells to zero and otherwise sum reachable top and left.|3×3 with center blocked gives 2 paths.\nminimum-path-sum|How does the cheapest path to a cell depend on predecessors?|Add its weight to the minimum reachable prior top or left cost.|[[1,3,1],[1,5,1],[4,2,1]] gives 7.\ndecode-ways|Which final one- or two-character chunks are valid letters?|Count one-digit nonzero suffix and two-digit values 10–26, when valid.|226 gives 3; 06 gives 0.\ndesign-add-and-search-words-data-structure|Which search character can match multiple child edges?|Normal characters follow one edge; wildcard dots explore all existing children.|Add bad,dad; search .ad true, b.. true, pad false.\nrange-sum-query-immutable|What cumulative quantity lets you subtract away the unwanted prefix?|Build a prefix array with an initial zero; answer inclusive intervals as prefix[r+1]-prefix[l].|[-2,0,3,-5,2,-1], query (0,2) gives 1.";
+const details=new Map((raw.trim()+"\n"+extra).trim().split("\n").map(line=>{const [slug,one,two,example]=line.split("|");return [slug,{one,two,example}]}));
+const generic=[
+["Work a tiny input by hand before coding.","Identify the values you must read, update and return. Check the smallest legal input."],
+["Trace a nearly sorted input and a reverse-sorted input.","Decide what portion of the sequence could already be correct and how to maintain that invariant."],
+["Try an array with repeated, zero or negative values if allowed.","Compare a direct scan or enumeration with what information can be reused from earlier positions."],
+["What information would you otherwise look up repeatedly?","Try tracking previously seen values or counts; check whether duplicate keys matter."],
+["What range of candidates remains after a comparison?","Ask whether a feasibility predicate or sorted order lets you rule out a range."],
+["Trace a short string with repeated characters.","Consider character positions, counts, and empty or boundary cases before optimizing."],
+["Consider how the relevant positions move as the input changes.","Look for a validity condition that lets you advance a boundary rather than restarting."],
+["What are the smallest base cases?","Write the state, allowed choices, termination and undo step before optimizing."],
+["Draw three nodes and the pointers between them.","Before changing any link, record what would otherwise be lost; test the head and tail."],
+["What elements remain unresolved as you scan?","Determine whether order of insertion and removal can avoid repeated scans."],
+["Inspect the binary representation of a tiny input.","Try to isolate which bits actually affect the result; test zero and powers of two."],
+["What makes a locally good decision safe?","Compare against a small exhaustive example; identify the condition that prevents regret."],
+["Start with an empty tree and a single node.","Define what each child can return to its parent; distinguish local and global answers."],
+["Which ordering property constrains the subtree?","Propagate the relevant bounds or search direction rather than checking every node blindly."],
+["Which candidate needs to be chosen next?","Identify what must stay in the active set and when an item can be discarded."],
+["Sketch nodes and edges, including an isolated node.","Decide how to represent visited states, connectivity, or distances; avoid revisiting indefinitely."],
+["Write a brute-force recurrence on a smaller input.","Identify the state, base cases, transition, and repeated subproblems."],
+["Consider words with identical prefixes.","Separate a completed word from a path that merely exists; test empty prefixes."],
+["Compare one query answered directly with several repeated queries.","Identify what summary can be reused and how updates affect that summary."]
+];
+function hints(p){const d=details.get(p.slug),g=generic[p.topic]||generic[0];return {one:d?.one||g[0],two:d?.two||g[1],three:p.approach,example:d?.example||"Dry-run the smallest valid input, a normal case, and a boundary case from the problem statement. Compare against a simple reference implementation.",specific:!!d}}
+return {hints,count:details.size};
+});
+
+</script>
+<script>(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AlgoModel=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const TOPIC_TAGS=[
+["fundamentals","implementation","math","complexity"],["sorting","comparison","insertion sort","counting sort","merge sort"],["arrays","matrix"],["hashing","hash map","hash table","set","frequency"],["binary search","lower bound","upper bound","monotonic predicate"],["strings","parsing"],["two pointers","sliding window"],["recursion","backtracking"],["linked list","pointers"],["stack","queue"],["bit manipulation","math","xor"],["greedy","intervals"],["binary tree","tree","traversal"],["bst","binary search tree"],["heap","priority queue"],["graph","graphs","connectivity"],["dp","dynamic programming","memoization","tabulation"],["trie","prefix tree","string matching"],["range query","segment tree","fenwick tree"]
+];
+const rules=[
+[/kadane|maximum subarray/i,"Kadane's algorithm"],[/prefix sum|cumulative|prefix remainder/i,"prefix sum"],[/suffix product|prefix product/i,"prefix products"],[/hash|map|dictionary|set to detect/i,"hash map"],[/two pointer|inward pointer|opposite end|endpoint|left and right maximum/i,"two pointers"],[/sliding window|window|shrink when/i,"sliding window"],[/floyd|slow.fast|slow and fast|slow one step|pointers meet/i,"Floyd cycle detection"],[/merge sort|merge sorted|sorted halves/i,"merge sort"],[/monotonic|decreasing stack|increasing stack|pop stack|pop decreasing/i,"monotonic stack"],[/deque/i,"monotonic deque"],[/bfs|breadth.first|level.order|queue zero/i,"BFS"],[/dfs|depth.first/i,"DFS"],[/kahn|topological|indegree/i,"topological sort"],[/dijkstra/i,"Dijkstra shortest path"],[/bellman|relax edges/i,"Bellman-Ford"],[/DSU|union components|union accounts|union connected/i,"DSU union find"],[/prim|MST|minimum spanning/i,"minimum spanning tree"],[/low.link|bridge|critical connections/i,"Tarjan bridges"],[/fenwick/i,"Fenwick tree BIT"],[/segment tree/i,"segment tree"],[/KMP|prefix.function/i,"KMP pattern matching"],[/trie|prefix tree/i,"trie"],[/knapsack|subset dp|subset sum|budget descending/i,"0/1 knapsack"],[/binary search/i,"binary search"],[/prefix DP|interval DP|grid transition|dp\[|state/i,"dynamic programming"],[/heap/i,"heap priority queue"],[/inorder|preorder|postorder/i,"tree traversal"],[/backtrack|prune|recursive choice/i,"backtracking"],[/sieve/i,"Sieve of Eratosthenes"],[/xor/i,"XOR"],[/bipartite|alternate color/i,"bipartite graph"],[/boyer.moore/i,"Boyer Moore voting"]
+];
+const tutorials=[
+[/Tarjan bridges/i,"https://cp-algorithms.com/graph/bridge-searching.html"],
+[/Dijkstra/i,"https://cp-algorithms.com/graph/dijkstra.html"],
+[/Bellman-Ford/i,"https://cp-algorithms.com/graph/bellman_ford.html"],
+[/topological sort/i,"https://cp-algorithms.com/graph/topological-sort.html"],
+[/DSU/i,"https://cp-algorithms.com/data_structures/disjoint_set_union.html"],
+[/minimum spanning tree/i,"https://cp-algorithms.com/graph/mst_prim.html"],
+[/Fenwick tree/i,"https://cp-algorithms.com/data_structures/fenwick.html"],
+[/KMP/i,"https://cp-algorithms.com/string/prefix-function.html"],
+[/trie/i,"https://www.geeksforgeeks.org/dsa/trie-insert-and-search/"],
+[/0\/1 knapsack/i,"https://cp-algorithms.com/dynamic_programming/knapsack.html"],[/monotonic stack/i,"https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/"],[/tree traversal/i,"https://www.geeksforgeeks.org/dsa/tree-traversals-inorder-preorder-and-postorder/"]
+];
+const views=new Set(["today","notebook","mock","roadmap","plan","bookmarks","revision","progress","resources","link-health"]);
+const levels=new Set(["all","Easy","Medium","Hard"]),platforms=new Set(["all","LeetCode","HackerRank","CSES"]),statuses=new Set(["all","solved","unsolved","revision","bookmarked"]);
+const defaults=(track="all")=>({view:"today",track:track==="core"?"core":"all",q:"",topic:"all",level:"all",platform:"all",status:"all",week:null,problem:null});
+const validTrack=t=>t==="all"||t==="core";
+const normalize=s=>String(s??"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
+function enrich(problems,topics){return problems.map(p=>{
+ const tags=[...(TOPIC_TAGS[p.topic]||[])],str=p.title+" "+p.approach;for(const [rule,tag] of rules)if(rule.test(str))tags.push(tag);
+ // Prefer precise resources over generic topic links when the described approach matches.
+ let tutorial=topics[p.topic].learn;for(const [re,url] of tutorials)if(tags.some(x=>re.test(x))){tutorial=url;break}
+ const title=p.id==="C-1638"?"Grid Paths I":p.title;
+ const student=typeof globalThis!=="undefined"&&globalThis.AlgoStudent;return {...p,core:student?student.core(p):p.core,title,tags:[...new Set(tags)],tutorial,searchText:normalize([title,p.slug,p.approach,p.complexity,topics[p.topic].name,...tags].join(" "))}
+})}
+function placementWeek(p,topics){return p.topic===16?6+Math.floor(p.index/5):Math.min(8,topics[p.topic].week)}
+function scope(problems,s,store,topics){return problems.filter(p=>(s.view==="bookmarks"?store.has("star",p.id):s.view==="revision"?store.has("revision",p.id):s.track==="core"?p.core:true)&&(s.week===null||placementWeek(p,topics)===s.week))}
+function filtered(problems,s,store,topics){
+ const words=normalize(s.q).split(" ").filter(Boolean);
+ return scope(problems,s,store,topics).filter(p=>
+  (s.topic==="all"||String(p.topic)===s.topic)&&
+  (s.level==="all"||p.diff===s.level)&&(s.platform==="all"||p.platform===s.platform)&&
+  (s.status==="all"||s.status==="solved"&&store.has("solved",p.id)||s.status==="unsolved"&&!store.has("solved",p.id)||s.status==="revision"&&store.has("revision",p.id)||s.status==="bookmarked"&&store.has("star",p.id))&&words.every(w=>p.searchText.includes(w)||normalize(store.get("note",p.id)||"").includes(w))
+ )
+}
+function parseHash(hash,topicCount,ids,track="all"){
+ const s=defaults(track),raw=String(hash||"").replace(/^#\/?/,""),[path,q=""]=raw.split("?",2);
+ const parts=path.split("/");const params=new URLSearchParams(q);
+ if(views.has(parts[0]))s.view=parts[0];else if(parts[0]==="problem"){s.view="roadmap";try{const id=decodeURIComponent(parts[1]||"");if(ids.includes(id))s.problem=id}catch{}}
+ if(validTrack(params.get("track")))s.track=params.get("track");s.q=(params.get("q")||"").slice(0,300);
+ const topic=params.get("topic");if(topic!==null&&/^\d+$/.test(topic)&&+topic<topicCount)s.topic=String(+topic);
+ if(levels.has(params.get("level")))s.level=params.get("level");
+ if(platforms.has(params.get("platform")))s.platform=params.get("platform");
+ if(statuses.has(params.get("status")))s.status=params.get("status");
+ const week=params.get("week");if(week!==null&&/^[1-8]$/.test(week))s.week=+week;
+ if(params.has("problem")&&ids.includes(params.get("problem")))s.problem=params.get("problem");
+ return s
+}
+function hashFor(s){const params=new URLSearchParams();params.set("track",s.track);for(const k of ["q","topic","level","platform","status","week","problem"]){const val=s[k];if(val!==null&&val!==undefined&&val!==""&&val!=="all")params.set(k,String(val))}return "#/"+s.view+"?"+params.toString()}
+const domains=["walkccc.me","leetcode.com","www.hackerrank.com","cses.fi","www.geeksforgeeks.org","cp-algorithms.com","visualgo.net","usaco.guide","www.khanacademy.org","www.hackerearth.com","www.codechef.com","docs.python.org","www.youtube.com","www.google.com"];
+function safeURL(value){try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password&&domains.includes(url.hostname)?url.href:null}catch{return null}}
+function links(p){
+ const query=encodeURIComponent(p.title+" "+p.platform+" algorithm solution Python");
+ const community=p.platform==="LeetCode"?p.url+"solutions/":p.platform==="HackerRank"?"https://www.hackerrank.com/challenges/"+p.slug+"/forum":"https://www.google.com/search?q="+encodeURIComponent("CSES "+p.title+" solution explanation");
+ return {practice:p.url,concept:p.tutorial,community,video:"https://www.youtube.com/results?search_query="+query,alternative:"https://www.google.com/search?q="+encodeURIComponent(p.title+" coding problem free practice "+p.platform)}
+}
+return {enrich,defaults,parseHash,hashFor,normalize,filtered,scope,placementWeek,safeURL,links,TOPIC_TAGS};
+});
+</script>
+<script>/* Per-record persistence with legacy migration. No whole-state writes. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AlgoState=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const PREFIX="algopath-v2:record:", LEGACY="algopath-v1", PREIMPORT="algopath-v2:preimport", SCHEMA=2;
+const isObj=o=>o!==null&&typeof o==="object"&&!Array.isArray(o);
+const localDay=(value=new Date())=>{const d=new Date(value);return Number.isNaN(+d)?null:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const rid=(kind,id)=>kind+":"+id;
+const keyFor=k=>PREFIX+encodeURIComponent(k);
+const parse=s=>{try{return JSON.parse(s)}catch{return undefined}};
+const validDate=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+const validDay=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=>typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+function validator(ids){
+ const known=new Set(ids);
+ return function(k,v){
+  if(typeof k!=="string"||k.length>500)return false;
+  const pos=k.indexOf(":");if(pos<0)return false;const kind=k.slice(0,pos),id=k.slice(pos+1);
+  if(kind==="pref"&&id==="profile")return v===null||isObj(v)&&["beginner","familiar","intermediate"].includes(v.skill)&&["Python","C++","C","Java"].includes(v.language)&&Number.isInteger(v.minutes)&&v.minutes>=15&&v.minutes<=240&&Number.isInteger(v.days)&&v.days>=2&&v.days<=7&&Number.isInteger(v.weeks)&&v.weeks>=1&&v.weeks<=26&&validDay(v.start)&&Array.isArray(v.known)&&v.known.every(x=>Number.isInteger(x)&&x>=0&&x<19);
+  if(kind==="pref"&&id==="last")return v===null||known.has(v);
+  if(kind==="pref"&&id==="session")return v===null||isObj(v)&&known.has(v.problem)&&validDate(v.start);
+  if(kind==="pref"&&id==="mock")return v===null||isObj(v)&&Array.isArray(v.ids)&&v.ids.length>=2&&v.ids.length<=5&&v.ids.every(x=>known.has(x))&&new Set(v.ids).size===v.ids.length&&validDate(v.start)&&Number.isInteger(v.minutes)&&v.minutes>=15&&v.minutes<=180&&isObj(v.answers)&&Object.entries(v.answers).every(([x,a])=>v.ids.includes(x)&&["not-attempted","attempted","solved"].includes(a))&&typeof v.finished==="boolean";
+  if(kind==="pref")return id==="theme"&&["light","dark"].includes(v)||id==="track"&&["all","core"].includes(v)||id==="route"&&typeof v==="string"&&v.length<2048||v===null&&["theme","track","route"].includes(id);
+  if(kind==="event")return /^[a-zA-Z0-9_-]{1,250}$/.test(id)&&(v===null||isObj(v)&&known.has(v.problem)&&["solve","practice","revision","attempt","assisted","independent","mastered","review","session","mock"].includes(v.action)&&validDate(v.at)&&validDay(v.day)&&(v.minutes===undefined||Number.isInteger(v.minutes)&&v.minutes>=0&&v.minutes<=1440)&&(v.rating===undefined||["again","hard","good","easy"].includes(v.rating)));
+  if(!known.has(id))return false;
+  if(v===null)return ["solved","star","revision","note","draft","link","study","review","defer","company"].includes(kind);
+  if(kind==="study")return isObj(v)&&["attempted","assisted","independent","mastered"].includes(v.level)&&validDate(v.at);
+  if(kind==="review")return isObj(v)&&Number.isInteger(v.step)&&v.step>=0&&v.step<=4&&validDay(v.due)&&validDay(v.last)&&["again","hard","good","easy"].includes(v.rating)&&Number.isInteger(v.count)&&v.count>=1;
+  if(kind==="defer")return validDay(v);
+  if(kind==="company")return typeof v==="string"&&v.length<=300;
+  if(kind==="solved")return isObj(v)&&validDate(v.at)&&validDay(v.day);
+  if(kind==="star"||kind==="revision")return v===true;
+  if(kind==="note"||kind==="draft")return typeof v==="string"&&v.length<=100000;
+  if(kind==="link")return isObj(v)&&validDate(v.at)&&typeof v.reason==="string"&&v.reason.length<=500;
+  return false
+ }
+}
+function normalizeLegacy(data,ids,{now=()=>new Date(),strict=false}={}){
+ if(!isObj(data))return {records:[],issues:["Legacy data is not a valid object."]};
+ const records=[],issues=[],valid=validator(ids);
+ const add=(k,v,at)=>{if(valid(k,v))records.push({k,v,at,nonce:"legacy"});else issues.push("Invalid legacy field: "+k)};
+ const date="1970-01-01T00:00:00.000Z";
+ const maps={solved:"solved",stars:"star",revision:"revision",notes:"note"};
+ for(const [old,kind] of Object.entries(maps)){
+  if(data[old]===undefined){if(strict)issues.push("Missing legacy field: "+old);continue}
+  if(!isObj(data[old])){issues.push("Invalid legacy field: "+old);continue}
+  for(const [id,v] of Object.entries(data[old])){
+   if(kind==="solved"){
+    if(!validDate(v)){issues.push("Invalid completion date: "+id);continue}
+    const t={at:v,day:localDay(v)};add(rid("solved",id),t,v);
+    if(ids.includes(id))add(rid("event","legacy-"+id),{problem:id,action:"solve",...t},v)
+   }else if(kind==="star"||kind==="revision"){if(v===true)add(rid(kind,id),true,date);else if(v!==false)issues.push("Invalid legacy flag: "+id)}
+   else add(rid(kind,id),v,date)
+  }
+ }
+ for(const name of ["theme","track"])if(data[name]!==undefined)add(rid("pref",name),data[name],date);
+ return {records,issues};
+}
+const compare=(a,b)=>{if(!a)return -1;if(!b)return 1;const dt=Date.parse(a.at)-Date.parse(b.at);return dt||(String(a.nonce)>String(b.nonce)?1:String(a.nonce)<String(b.nonce)?-1:0)};
+function createStore({storage=null,ids,now=()=>new Date(),idFactory=uid}){
+ const valid=validator(ids),records=new Map(),issues=new Set(),listeners=new Set(),dirty=new Map();let available=!!storage,clock=0;
+ function say(message){issues.add(message)}
+ function emit(keys=[]){for(const fn of listeners)fn({keys,available,issues:[...issues],pending:dirty.size})}
+ function storageError(){available=false;say("Browser storage is unavailable or full. Changes remain in memory; download a backup before closing.")}
+ function validate(r){return isObj(r)&&valid(r.k,r.v)&&validDate(r.at)&&typeof r.nonce==="string"&&r.nonce.length<=300}
+ function ingest(r){if(!validate(r))return false;clock=Math.max(clock,Date.parse(r.at));if(compare(r,records.get(r.k))>=0){records.set(r.k,clone(r));return true}return false}
+ function write(r){
+  if(!validate(r))throw Error("Invalid progress record");
+  ingest(r);try{if(!storage)throw Error("No storage");const old=parse(storage.getItem(keyFor(r.k)));if(validate(old)&&compare(old,r)>0){ingest(old);dirty.delete(r.k);return false}
+   storage.setItem(keyFor(r.k),JSON.stringify(r));dirty.delete(r.k);available=true;return true
+  }catch{dirty.set(r.k,r);storageError();return false}
+ }
+ function reload(){
+  if(!storage){storageError();return}
+  try{
+   for(let i=0;i<storage.length;i++){const k=storage.key(i);if(!k||!k.startsWith(PREFIX))continue;const r=parse(storage.getItem(k));if(!validate(r)||keyFor(r.k)!==k){say("A damaged progress record was skipped and left intact for recovery.");continue}ingest(r)}
+   const legacyRaw=storage.getItem(LEGACY);if(legacyRaw!==null){const data=parse(legacyRaw),converted=normalizeLegacy(data,ids,{now});converted.issues.forEach(say);
+    for(const r of converted.records){if(!records.has(r.k)){let raw=storage.getItem(keyFor(r.k));if(raw===null)write(r);else if(!validate(parse(raw)))say("A damaged current record was not overwritten.")}}
+   }
+   const probe="algopath-v2:probe:"+idFactory();storage.setItem(probe,"1");storage.removeItem(probe);available=true
+  }catch{storageError()}
+ }
+ reload();
+ function nextRecord(kind,id,v){
+  const k=rid(kind,id);if(!valid(k,v))throw Error("Invalid progress record");
+  // Observe the newest record before assigning a monotonic timestamp.
+  try{const old=parse(storage?.getItem(keyFor(k)));if(validate(old))ingest(old)}catch{}
+  clock=Math.max(clock+1,+now());return {k,v,at:new Date(clock).toISOString(),nonce:idFactory()}
+ }
+ function set(kind,id,v){const r=nextRecord(kind,id,v);const result=write(r);emit([r.k]);return result}
+ function get(kind,id){const v=records.get(rid(kind,id))?.v;return v===undefined||v===null?null:clone(v)}
+ function has(kind,id){return get(kind,id)!==null}
+ function entries(kind){return [...records.values()].filter(r=>r.k.startsWith(kind+":")&&r.v!==null).map(r=>({id:r.k.slice(kind.length+1),value:clone(r.v)}))}
+ function event(problem,action,extra={}){const d=now();return set("event",idFactory(),{problem,action,at:d.toISOString(),day:localDay(d),...extra})}
+ function markSolved(id,value){if(value===has("solved",id))return;if(value){const d=now();set("solved",id,{at:d.toISOString(),day:localDay(d)});event(id,"solve")}else set("solved",id,null)}
+ function receive(e){
+  if(e.key===null){say("Storage was cleared in another tab. Export or retry before closing.");for(const r of records.values())dirty.set(r.k,r);available=false;emit([]);return}
+  if(!e.key?.startsWith(PREFIX))return;
+  const r=parse(e.newValue);if(!validate(r)||keyFor(r.k)!==e.key){say("A damaged or deleted record was detected in another tab.");if(e.newValue===null){for(const rec of records.values())if(keyFor(rec.k)===e.key)dirty.set(rec.k,rec);available=false}emit([]);return}
+  if(ingest(r)){const dirtyR=dirty.get(r.k);if(dirtyR&&compare(r,dirtyR)>=0)dirty.delete(r.k);emit([r.k])}
+ }
+ function exportData(){return {format:"AlgoPath",version:SCHEMA,exportedAt:now().toISOString(),records:[...records.values()].map(clone)}}
+ function inspectBackup(data){
+  if(!isObj(data))throw Error("The backup is not a JSON object.");
+  if(data.format==="AlgoPath"){
+   if(data.version!==SCHEMA)throw Error("Unsupported backup version.");
+   if(!Array.isArray(data.records)||data.records.length>100000)throw Error("Invalid backup record list.");
+   let map=new Map(),bad=0;for(const r of data.records){if(!validate(r)){bad++;continue}if(compare(r,map.get(r.k))>=0)map.set(r.k,clone(r))}
+   if(bad)throw Error("Backup contains "+bad+" invalid or unknown records; no changes made.");
+   return [...map.values()]
+  }
+  const legacy=normalizeLegacy(data,ids,{now,strict:true});
+  if(legacy.issues.length)throw Error(legacy.issues.join("; "));
+  return legacy.records
+ }
+ function preview(data){const incoming=inspectBackup(data),map=new Map(incoming.map(r=>[r.k,r]));let adds=0,updates=0,unchanged=0,removes=0;
+  for(const r of incoming){const cur=records.get(r.k);if(!cur){adds++}else if(compare(r,cur)>0&&JSON.stringify(r.v)!==JSON.stringify(cur.v)){updates++}else unchanged++}
+  for(const r of records.values())if(r.v!==null&&!map.has(r.k))removes++;
+  return {incoming,adds,updates,unchanged,removes}
+ }
+ function preserveBeforeImport(){
+  try{if(!storage)throw Error("No storage");const backup=JSON.stringify(exportData());storage.setItem(PREIMPORT,backup);if(storage.getItem(PREIMPORT)!==backup)throw Error("Backup verification failed");return true}catch{storageError();return false}
+ }
+ function applyBackup(data,mode){
+  if(!["merge","replace"].includes(mode))throw Error("Choose merge or replace.");
+  const incoming=inspectBackup(data);if(!preserveBeforeImport())throw Error("Could not save a recovery checkpoint. Export your current data and free browser storage before importing.");
+  const keys=new Set(incoming.map(r=>r.k)),changed=[];
+  if(mode==="replace"){
+   for(const cur of [...records.values()])if(cur.v!==null&&!keys.has(cur.k)){const i=cur.k.indexOf(":");write(nextRecord(cur.k.slice(0,i),cur.k.slice(i+1),null));changed.push(cur.k)}
+   for(const r of incoming){const i=r.k.indexOf(":");write(nextRecord(r.k.slice(0,i),r.k.slice(i+1),r.v));changed.push(r.k)}
+  }else{
+   for(const r of incoming){if(compare(r,records.get(r.k))>0){write(r);changed.push(r.k)}}
+  }
+  emit(changed);return {changed:changed.length,pending:dirty.size}
+ }
+ function mergeRemote(data){const incoming=inspectBackup(data),changed=[];for(const r of incoming){if(compare(r,records.get(r.k))>0){write(r);changed.push(r.k)}}if(changed.length)emit(changed);return changed.length}
+ function priorBackup(){try{const data=parse(storage?.getItem(PREIMPORT));if(!data)return null;inspectBackup(data);return data}catch{return null}}
+ function retry(){for(const r of [...dirty.values()])write(r);emit([]);return dirty.size===0}
+ return {get,has,entries,set,event,markSolved,receive,exportData,preview,applyBackup,mergeRemote,priorBackup,retry,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},status(){return {available,issues:[...issues],pending:dirty.size}}}
+}
+return {createStore,localDay,normalizeLegacy,validator,compare,SCHEMA,PREFIX,LEGACY,PREIMPORT,keyFor};
+});
+
+</script>
+<script>window.LINK_HEALTH = {"checkedAt":"2026-12-22","entries":{"https://leetcode.com/problems/two-sum/":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"},"https://www.hackerrank.com/challenges/simple-array-sum/problem":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"},"https://cses.fi/problemset/task/1638/":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"},"https://cses.fi/problemset/task/1671/":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"},"https://cp-algorithms.com/graph/dijkstra.html":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"},"https://cp-algorithms.com/string/prefix-function.html":{"status":"ok","checkedAt":"2026-12-22","method":"web content retrieval"}}};
+</script>
+<script>"use strict";
+(() => {
+const $=id=>document.getElementById(id), M=window.AlgoModel, S=window.AlgoState, topics=window.TOPICS, problems=M.enrich(window.PROBLEMS,topics), ids=problems.map(p=>p.id), byId=new Map(problems.map(p=>[p.id,p]));
+const names={today:"Today",notebook:"My notebook",mock:"Mock interview",roadmap:"Roadmap",plan:"My placement plan",bookmarks:"Bookmarks",revision:"Revision queue",progress:"My progress",resources:"Free resources","link-health":"Link health"};
+const oldGroups=[["Workspace",[["roadmap","▦"],["plan","◷"],["bookmarks","☆"],["revision","↻"],["progress","▥"]]],["Learning",[["resources","✧"],["link-health","⌁"]]]];
+const groups=[["Workspace",[["today","⌂"],["plan","▦"],["roadmap","≡"],["revision","↺"],["notebook","▤"],["bookmarks","☆"],["mock","◷"],["progress","◫"]]],["Resources",[["resources","↗"],["link-health","⚭"]]]];
+const resources=[["LeetCode","Interview problems and community discussions.","https://leetcode.com/problemset/"],["HackerRank","Beginner exercises and algorithms.","https://www.hackerrank.com/domains/algorithms"],["CSES","Classical competitive programming problems.","https://cses.fi/problemset/"],["HackerEarth","Additional algorithms and practice.","https://www.hackerearth.com/practice/"],["GeeksforGeeks","Free-to-read DSA articles; some courses are paid.","https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/"],["CP-Algorithms","Algorithm explanations and implementations.","https://cp-algorithms.com/"],["VisuAlgo","Interactive algorithm visualizations.","https://visualgo.net/en"],["USACO Guide","Guided lessons and problem recommendations.","https://usaco.guide/"],["Python documentation","Standard library and language fundamentals.","https://docs.python.org/3/tutorial/"],["CodeChef","Programming problems and contests.","https://www.codechef.com/practice"]];
+let storage=null;try{storage=window.localStorage}catch{}
+const store=S.createStore({storage,ids});
+let route=M.parseHash(location.hash,topics.length,ids,store.get("pref","track")||"all");
+let viewBuilt=null,topicNodes=new Map(),rowNodes=new Map(),expanded=new Set([0]),searchTimer=null,noticeTimer=null,guide=null,guideTrigger=null,internalClose=false,backupData=null,backupTrigger=null,lastHash=location.hash,navTrigger=null;
+const isCollection=()=>["roadmap","bookmarks"].includes(route.view);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=String(text);return n};
+const append=(parent,...nodes)=>{for(const node of nodes){if(node!==null&&node!==undefined)parent.append(node)}return parent};
+const clear=n=>n.replaceChildren();
+function button(text,fn,cls="btn",label){const b=el("button",cls,text);b.type="button";if(label)b.setAttribute("aria-label",label);if(fn)b.addEventListener("click",fn);return b}
+function link(text,url,cls="btn"){const a=el("a",cls,text),safe=M.safeURL(url);if(!safe){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.title="Unavailable link";return a}a.href=safe;a.target="_blank";a.rel="noopener noreferrer";return a}
+function progress(value,max,label){const n=el("progress");n.max=Math.max(1,max);n.value=value;n.setAttribute("aria-label",label);return n}
+function heading(title,sub,action){const head=el("div","section-head"),col=el("div");append(col,el("h1",null,title),sub?el("p",null,sub):null);append(head,col,action);return head}
+function showNotice(message){$("notice").textContent=message;$("notice").hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$("notice").hidden=true,3800)}
+function checked(p){return store.has("solved",p.id)}
+function saved(p,kind){return store.has(kind,p.id)}
+function updateTheme(){const mode=store.get("pref","theme")==="dark"?"dark":"light";document.documentElement.dataset.theme=mode;$("theme").textContent=mode==="dark"?"☀":"☾";$("theme").setAttribute("aria-label",mode==="dark"?"Switch to light mode":"Switch to dark mode");$("theme").setAttribute("aria-pressed",String(mode==="dark"))}
+function navBuild(container){
+ clear(container);for(const [label,items] of groups){append(container,el("div","side-label",label));for(const [v,icon] of items){const b=button("",()=>{navTrigger=null;closeNav();navigate({view:v,track:route.track});focusMain()},"nav");b.dataset.view=v;const n=el("span","nav-icon",icon);n.setAttribute("aria-hidden","true");append(b,n,el("span",null,names[v]));if(["bookmarks","revision"].includes(v)){const count=el("span","nav-count","0");count.dataset.count=v;append(b,count)}append(container,b)}}
+}
+navBuild($("desktopNav"));navBuild($("mobileNavItems"));
+function navUpdate(){document.querySelectorAll(".nav[data-view]").forEach(b=>{if(b.dataset.view===route.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});for(const [k,kind] of [["bookmarks","star"],["revision","revision"]])document.querySelectorAll('[data-count="'+k+'"]').forEach(n=>n.textContent=kind==="revision"?problems.filter(p=>U.needsReview(p,store,U.localDay(new Date()))).length:store.entries(kind).length)}
+function closeNav(){if($("mobileNav").open)$("mobileNav").close()}
+$("menu").addEventListener("click",()=>{navTrigger=document.activeElement;$("mobileNav").showModal();$("menu").setAttribute("aria-expanded","true");$("closeNav").focus()});
+$("closeNav").addEventListener("click",closeNav);
+$("mobileNav").addEventListener("close",()=>{$("menu").setAttribute("aria-expanded","false");if(navTrigger&&document.contains(navTrigger)&&navTrigger.getClientRects().length)navTrigger.focus()});
+window.matchMedia("(min-width:901px)").addEventListener("change",e=>{if(e.matches)closeNav()});
+function focusMain(){try{$("mainContent").focus({preventScroll:true})}catch{$("mainContent").focus()}}
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();focusMain();$("mainContent").scrollIntoView({block:"start"})});
+function updateStorage(){
+ const info=store.status(),n=$("storageAlert");clear(n);
+ const invalid=info.issues.filter(t=>!t.startsWith("Browser storage is unavailable"));
+ if(!info.available||info.pending){append(n,el("strong",null,"Progress is not fully saved."),el("p",null,"Keep this tab open and export a backup immediately. "+info.pending+" change(s) await storage."),button("Export backup",()=>download(store.exportData()),"btn"),button("Retry storage",()=>{const ok=store.retry();showNotice(ok?"Pending writes retried.":"Storage still unavailable.")},"btn"));n.hidden=false}
+ else if(invalid.length){append(n,el("strong",null,"Some saved data needed recovery."),el("p",null,invalid.slice(0,3).join(" ")+" The original data was not deleted."),button("Export valid progress",()=>download(store.exportData())));n.hidden=false}
+ else n.hidden=true
+}
+function metrics(){
+ const n=problems.filter(checked).length,priority=problems.filter(p=>p.core),done=priority.filter(checked).length,active=topics.filter((_,i)=>problems.some(p=>p.topic===i&&checked(p))).length;
+ $("pct").textContent=Math.round(100*n/problems.length)+"%";$("overall").textContent=n+" / "+problems.length+" problems solved";$("heroBar").max=problems.length;$("heroBar").value=n;$("resume").textContent=n?"Continue practicing":"Start practicing";
+ const stats=$("stats");clear(stats);
+ for(const [icon,name,value] of [["✓","Solved",n+" / "+problems.length],["⌁","Placement track",done+" / "+priority.length],["▦","Topics started",active+" / "+topics.length],["↻","To revise",problems.filter(p=>U.needsReview(p,store,U.localDay(new Date()))).length]]){
+  const card=el("div","stat"),i=el("div","stat-icon",icon),v=el("div");i.setAttribute("aria-hidden","true");append(v,el("div","label",name),el("strong",null,value));append(card,i,v);append(stats,card)
+ }navUpdate()
+}
+function setHash(s,replace=false){const hash=M.hashFor(s);if(location.hash===hash){lastHash=hash;return}try{if(replace)history.replaceState(null,"",hash);else history.pushState(null,"",hash);lastHash=location.hash}catch{location.hash=hash;lastHash=hash}}
+function navigate(next,{replace=false,preserve=false,scroll=true}={}){
+ if(guide&&!next.problem)closeGuide(true);
+ const base=preserve?route:M.defaults(next.track||route.track);
+ route={...base,...next};setHash(route,replace);render(true);if(scroll)window.scrollTo({top:0});
+}
+function routeChanged(){if(location.hash===lastHash)return;lastHash=location.hash;const next=M.parseHash(location.hash,topics.length,ids,store.get("pref","track")||"all");if(guide&&guide.p.id!==next.problem)closeGuide(true);route=next;render(true)}
+window.addEventListener("popstate",routeChanged);window.addEventListener("hashchange",routeChanged);
+window.addEventListener("storage",e=>store.receive(e));
+function setFilters(patch,{expandMatching=true}={}){
+ route={...route,...patch};setHash(route,true);if(expandMatching){const matched=M.filtered(problems,route,store,topics);if(route.q.trim()||route.topic!=="all"||route.level!=="all"||route.platform!=="all"||route.status!=="all"||route.week!==null){for(const p of matched)expanded.add(p.topic)}}applyFilters();
+}
+function setTrack(track){if(track===route.track)return;route.track=track;route.week=null;store.set("pref","track",track);setHash(route,true);render(true)}
+function field(label,id,control){const w=el("label","field");w.htmlFor=id;control.id=id;append(w,el("span",null,label),control);return w}
+function select(id,label,items,current,fn){const n=el("select");for(const [v,t] of items){const o=el("option",null,t);o.value=v;n.append(o)}n.value=current;n.addEventListener("change",()=>fn(n.value));return field(label,id,n)}
+function filtersActive(){return route.q.trim()||route.topic!=="all"||route.level!=="all"||route.platform!=="all"||route.status!=="all"||route.week!==null}
+function resetFilters(){route={...route,q:"",topic:"all",level:"all",platform:"all",status:"all",week:null};setHash(route,true);render(true)}
+function renderRoadmap(){
+ const content=$("content");clear(content);rowNodes.clear();topicNodes.clear();
+ const trackSwitch=route.view==="roadmap"?el("div","seg"):null;
+ if(trackSwitch)for(const [t,label] of [["all","Full roadmap"],["core","Placement track"]]){const b=button(label,()=>setTrack(t),"");b.setAttribute("aria-pressed",String(route.track===t));append(trackSwitch,b)}
+ append(content,heading(route.week?"Placement week "+route.week:names[route.view],route.view==="bookmarks"?"Review your saved problems.":route.view==="revision"?"Revisit selected problems.":"Practice by topic, technique, difficulty or platform.",trackSwitch));
+ const bar=el("div","toolbar"),search=el("input");search.type="search";search.placeholder="e.g. Dijkstra, monotonic stack";search.value=route.q;search.maxLength=300;
+ search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>setFilters({q:search.value}),140)});
+ append(bar,field("Search problems, patterns & notes","search",search),
+ select("topicFilter","Topic",[["all","All topics"],...topics.map((t,i)=>[String(i),t.name])],route.topic,value=>setFilters({topic:value})),
+ select("difficulty","Difficulty",[["all","All"],["Easy","Easy"],["Medium","Medium"],["Hard","Hard"]],route.level,value=>setFilters({level:value})),
+ select("platform","Platform",[["all","All platforms"],["LeetCode","LeetCode"],["HackerRank","HackerRank"],["CSES","CSES"]],route.platform,value=>setFilters({platform:value})),
+ select("status","Status",[["all","All statuses"],["unsolved","Not solved"],["solved","Solved"],["revision","Revision"],["bookmarked","Bookmarked"]],route.status,value=>setFilters({status:value})));
+ const sub=el("div","toolbar-sub"),results=el("div","results");results.id="results";results.setAttribute("role","status");results.setAttribute("aria-live","polite");results.setAttribute("aria-atomic","true");
+ const filterBadge=el("span","active-filter");filterBadge.id="filterScope";
+ const clearButton=button("Clear filters",resetFilters);clearButton.id="clearFilters";
+ const collapse=button("Collapse all",()=>{if([...topicNodes.values()].some(node=>!node.root.hidden&&expanded.has(node.i))){expanded.clear()}else for(const [i,node] of topicNodes)if(!node.root.hidden)expanded.add(i);applyFilters()});collapse.id="collapse";
+ append(sub,results,filterBadge,clearButton,collapse);
+ const list=el("div");list.id="topics";const empty=el("div","empty");empty.id="empty";
+ for(const [i,t] of topics.entries()){
+  const root=el("section","topic");root.id="topic-"+i;
+  const toggle=button("",()=>{if(expanded.has(i))expanded.delete(i);else expanded.add(i);applyFilters()},"topic-top");toggle.id="toggle-"+i;toggle.setAttribute("aria-controls","panel-"+i);
+  const icon=el("span","topic-icon",t.icon);icon.setAttribute("aria-hidden","true");
+  const name=el("span","topic-title"),small=el("small"),ratio=el("div","topic-progress"),ratioText=el("span"),barNode=progress(0,1,t.name+" progress"),chev=el("span","chev");chev.setAttribute("aria-hidden","true");
+  append(name,el("strong",null,t.name),small);append(ratio,ratioText,barNode);append(toggle,icon,name,ratio,chev);
+  const panel=el("div");panel.id="panel-"+i;panel.setAttribute("role","group");panel.setAttribute("aria-labelledby",toggle.id);
+  const learn=el("div","learn-row");append(learn,el("span",null,"Learn the concept before solving."),link("Topic tutorial",t.learn,""));const hdr=el("div","problem-head");hdr.setAttribute("aria-hidden","true");for(const s of ["Done","Problem","Level","Platform","Practice","Study"])hdr.append(el("span",null,s));
+  const rows=el("div");rows.setAttribute("role","list");rows.setAttribute("aria-label",t.name+" problems");append(panel,learn,hdr,rows);append(root,toggle,panel);list.append(root);
+  topicNodes.set(i,{i,root,toggle,panel,small,ratioText,barNode,chev,rows,mounted:false})
+ }
+ append(content,bar,sub,empty,list);if(filtersActive()||route.view!=="roadmap")for(const p of M.filtered(problems,route,store,topics))expanded.add(p.topic);if(route.problem&&byId.has(route.problem))expanded.add(byId.get(route.problem).topic);
+ applyFilters()
+}
+function makeRow(p){
+ const row=el("article","problem-row");row.id="row-"+p.id;row.setAttribute("role","listitem");
+ const checkWrap=el("div","check-wrap"),check=el("input","check");check.type="checkbox";check.setAttribute("aria-label","Mark "+p.title+" solved");check.addEventListener("change",()=>{if(!check.checked){store.set("study",p.id,null);store.set("review",p.id,null)}store.markSolved(p.id,check.checked)});append(checkWrap,check);
+ const info=el("div","problem-info"),name=link(p.title,p.url,"problem-name"),note=el("small","secondary-text","Note saved"),mastery=el("small","secondary-text");append(info,name,mastery,note);
+ const difficulty=el("div","problem-difficulty");append(difficulty,el("span","badge "+p.diff,p.diff));
+ const practice=link("Practice",p.url,"btn practice-link");practice.setAttribute("aria-label","Practice "+p.title+" on "+p.platform);
+ const study=el("div","row-study"),guideButton=button("Guide",()=>openGuide(p,guideButton),"btn guide-open","Open guide for "+p.title);
+ const star=button("☆",()=>store.set("star",p.id,saved(p,"star")?null:true),"flag","Bookmark "+p.title);
+ const rev=button("↻",()=>store.set("revision",p.id,saved(p,"revision")?null:true),"flag","Flag "+p.title+" for revision");
+ append(study,guideButton,star,rev);append(row,checkWrap,info,difficulty,el("span","problem-platform",p.platform),practice,study);
+ const refs={row,check,note,mastery,star,rev,guideButton};rowNodes.set(p.id,refs);updateRow(p,refs);return row
+}
+function updateRow(p,r){if(!r)return;r.check.checked=checked(p);r.row.classList.toggle("solved",checked(p));r.note.hidden=!store.has("note",p.id)||!store.get("note",p.id);r.mastery.textContent=studentStatus(p)+" · "+U.estimate(p,profile().skill)+" min"+(p.id==="C-1643"?" · Alternate judge":"");
+ const star=saved(p,"star"),rev=saved(p,"revision");r.star.textContent=star?"★":"☆";r.star.setAttribute("aria-pressed",String(star));r.rev.setAttribute("aria-pressed",String(rev))}
+function applyFilters(){
+ if(!isCollection()||!$("results"))return;
+ const scope=M.scope(problems,route,store,topics),matched=M.filtered(problems,route,store,topics),matchIds=new Set(matched.map(p=>p.id)),scopeBy=new Map(),matchBy=new Map();
+ for(const p of scope){if(!scopeBy.has(p.topic))scopeBy.set(p.topic,[]);scopeBy.get(p.topic).push(p)}
+ for(const p of matched){if(!matchBy.has(p.topic))matchBy.set(p.topic,[]);matchBy.get(p.topic).push(p)}
+ $("results").textContent=matched.length+" of "+scope.length+" matching problems";
+ $("filterScope").textContent=(route.view==="roadmap"?(route.track==="core"?"Placement track":"Full roadmap"):names[route.view])+(route.week?" · Week "+route.week:"");
+ $("clearFilters").hidden=!filtersActive();$("empty").hidden=matched.length!==0;
+ $("empty").textContent=scope.length? "No problems match the current filters. Clear or change the filters.":route.week?"No priority problems are assigned to this week.":route.view==="bookmarks"?"No bookmarks yet.":route.view==="revision"?"No revision problems yet.":"No problems in this track.";
+ for(const [i,n] of topicNodes){
+  const all=scopeBy.get(i)||[],list=matchBy.get(i)||[],done=all.filter(checked).length;n.root.hidden=list.length===0;n.small.textContent=list.length+" problem"+(list.length===1?"":"s");n.ratioText.textContent=done+" / "+all.length+" solved";n.barNode.max=Math.max(1,all.length);n.barNode.value=done;
+  const open=expanded.has(i)&&list.length>0;n.toggle.setAttribute("aria-expanded",String(open));n.panel.hidden=!open;n.chev.textContent=open?"⌃":"⌄";
+  if(open&&!n.mounted){for(const p of problems.filter(p=>p.topic===i))n.rows.append(makeRow(p));n.mounted=true}
+  if(n.mounted)for(const p of problems.filter(p=>p.topic===i)){const r=rowNodes.get(p.id);r.row.hidden=!matchIds.has(p.id);updateRow(p,r)}
+ }
+ $("collapse").textContent=[...topicNodes.values()].some(n=>!n.root.hidden&&expanded.has(n.i))?"Collapse all":"Expand all";
+ const active=document.activeElement;if(active?.closest(".problem-row")?.hidden){const next=matched.find(p=>!rowNodes.get(p.id)?.row.hidden&&expanded.has(p.topic));if(next&&rowNodes.has(next.id))rowNodes.get(next.id).check.focus({preventScroll:true});else $("search").focus({preventScroll:true})}
+}
+function guideStatus(p){const health=window.LINK_HEALTH?.entries?.[p.url];if(!health)return "Practice link: not live-verified yet.";const label={ok:"reachable",redirect:"redirected",blocked:"access restricted",dead:"not found",error:"check inconclusive"}[health.status]||"unverified";return "Practice link: "+label+" · "+(health.checkedAt||"date unavailable").slice(0,10)}
+function updateGuideButtons(){if(!guide)return;const p=guide.p;guide.solved.textContent=checked(p)?"✓ Solved":"Mark solved";guide.solved.setAttribute("aria-pressed",String(checked(p)));guide.star.textContent=saved(p,"star")?"★ Bookmarked":"☆ Bookmark";guide.star.setAttribute("aria-pressed",String(saved(p,"star")));guide.rev.textContent=saved(p,"revision")?"✓ In revision queue":"↻ Revise later";guide.rev.setAttribute("aria-pressed",String(saved(p,"revision")));guide.report.textContent=store.has("link",p.id)?"Remove link report":"Flag problem link";guide.report.setAttribute("aria-pressed",String(store.has("link",p.id)))}
+function flushNote(force=false){if(!guide)return true;clearTimeout(guide.timer);if(guide.conflict&&!force){guide.status.textContent="Another tab saved different notes. Choose which version to keep.";return false}if(!guide.dirty)return true;
+ const value=guide.notes.value;guide.dirty=false;guide.conflict=false;guide.resolve.hidden=true;guide.status.textContent="Saving…";
+ let ok=false;try{ok=store.set("note",guide.p.id,value||null)}catch{guide.dirty=true;guide.status.textContent="Unable to save note. Reduce note length.";return false}
+ if(ok&&store.has("draft",guide.p.id))store.set("draft",guide.p.id,null);guide.status.textContent=ok?"Note saved":"Note kept in memory. Export backup before closing.";return ok
+}
+function openGuide(p,trigger=null,fromRoute=false){
+ if(guide?.p.id===p.id)return;
+ if(guide)closeGuide(true);
+ guideTrigger=trigger||document.activeElement;const host=$("guideContent");clear(host);
+ const top=el("div","dialog-head"),difficulty=el("span","badge "+p.diff,p.diff),close=button("×",()=>closeGuide(),"btn","Close problem guide");append(top,difficulty,close);
+ const title=el("h2",null,p.title);title.id="guideTitle";
+ const links=M.links(p),actions=el("div","link-row"),done=button("",()=>{if(checked(p)){store.set("study",p.id,null);store.set("review",p.id,null);store.markSolved(p.id,false)}else recordLevel(p,"independent")}),practice=link("Open problem",links.practice,"btn primary");
+ append(actions,practice,done);
+ 
+ const more=el("div","link-row");append(more,link("Find alternate practice",links.alternative));
+ const report=button("",()=>{if(store.has("link",p.id))store.set("link",p.id,null);else store.set("link",p.id,{at:new Date().toISOString(),reason:"User flagged a potentially unavailable practice link"});showNotice(store.has("link",p.id)?"Link flagged locally. Try alternate practice.":"Local link report removed.")});
+ const health=el("p","note",guideStatus(p));
+ const notes=el("textarea");notes.maxLength=100000;notes.value=store.get("note",p.id)||"";notes.placeholder="Approach:\nMistakes:\nEdge cases:\nComplexity:\nCode snippet / reminder:";
+ const noteField=field("My revision notes","problemNotes",notes),status=el("p","note","Notes are saved after you pause typing.");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ const row=el("div","link-row"),save=button("Save note",()=>flushNote(true)),star=button("",()=>store.set("star",p.id,saved(p,"star")?null:true)),rev=button("",()=>store.set("revision",p.id,saved(p,"revision")?null:true));
+ append(row,save,star,rev);const resolve=el("div","link-row");resolve.hidden=true;
+ append(resolve,button("Keep my draft",()=>{guide.conflict=false;flushNote(true);store.set("draft",p.id,null)}),button("Use saved note",()=>{guide.notes.value=store.get("note",p.id)||"";guide.dirty=false;guide.conflict=false;resolve.hidden=true;store.set("draft",p.id,null);status.textContent="Using the other tab's saved note."}));
+ const practicePanel=practiceControls(p);append(host,top,title,el("p",null,topics[p.topic].name+" · "+p.platform),el("p","note",U.priorityReason(p)+" · "+U.estimate(p,profile().skill)+" min estimate"+(p.id==="C-1643"?" · Alternate judge for Maximum Subarray":p.id==="L-maximum-subarray"?" · Alternate judge: CSES Maximum Subarray Sum":"")),actions,practicePanel,hintPanel(p),el("h3",null,"Practice link fallback"),more,health,report,noteField,status,resolve,row);
+ guide={p,notes,status,resolve,refreshStudy:practicePanel.refreshStudy,solved:done,star,rev,report,dirty:false,conflict:false,timer:null};if(store.has("draft",p.id)){const draft=store.get("draft",p.id);const banner=el("div","alert","A note draft from another session was recovered.");append(banner,button("Load recovered draft",()=>{notes.value=draft;guide.dirty=true;status.textContent="Recovered draft — save to keep it.";banner.hidden=true}),button("Discard draft",()=>{store.set("draft",p.id,null);banner.hidden=true}));host.insertBefore(banner,noteField)}
+ notes.addEventListener("input",()=>{if(!guide||guide.p.id!==p.id)return;guide.dirty=true;status.textContent=guide.conflict?"A different version exists in another tab. Choose which note to retain.":"Unsaved changes…";clearTimeout(guide.timer);guide.timer=setTimeout(()=>flushNote(),500)});
+ if(store.get("pref","last")!==p.id)store.set("pref","last",p.id);updateGuideButtons();if(!fromRoute){route={...route,problem:p.id};setHash(route)}else if(route.problem!==p.id){route={...route,problem:p.id};setHash(route,true)}
+ if(!$("guideDialog").open)$("guideDialog").showModal();close.focus();
+}
+function closeGuide(internal=false){
+ if(!guide)return;
+ if(guide.conflict&&!internal){guide.status.textContent="Choose which note version to keep before closing.";guide.resolve.hidden=false;return}
+ if(guide.dirty&&guide.conflict){store.set("draft",guide.p.id,guide.notes.value)}else if(guide.dirty)flushNote();
+ const trigger=guideTrigger,p=guide.p;guide=null;guideTrigger=null;internalClose=true;if($("guideDialog").open)$("guideDialog").close();internalClose=false;
+ if(!internal){route={...route,problem:null};setHash(route,true);if(trigger&&document.contains(trigger)&&!trigger.closest("[hidden]"))trigger.focus({preventScroll:true});else if(rowNodes.has(p.id)&&!rowNodes.get(p.id).row.hidden)rowNodes.get(p.id).guideButton.focus({preventScroll:true});else focusMain()}
+}
+$("guideDialog").addEventListener("cancel",e=>{e.preventDefault();closeGuide()});
+$("guideDialog").addEventListener("close",()=>{if(guide&&!internalClose)closeGuide()});
+const U=window.AlgoStudent,E=window.AlgoEditorial;
+function profile(){const saved=store.get("pref","profile");return U.isProfile(saved)?saved:U.defaultProfile()}
+function studentStatus(p){return U.statusLabels[U.status(p,store)]}
+function reviewProblem(p,rating){const today=U.localDay(new Date());store.set("review",p.id,U.dueDate(store.get("review",p.id),rating,today));store.set("revision",p.id,null);store.event(p.id,"review",{rating});showNotice("Review recorded. Next review: "+store.get("review",p.id).due)}
+function recordLevel(p,level){const was=store.has("solved",p.id);store.set("study",p.id,level==="new"?null:{level,at:new Date().toISOString()});if(level==="new"||level==="attempted"){if(was)store.markSolved(p.id,false)}else if(!was)store.markSolved(p.id,true);if(level!=="new")store.event(p.id,level==="attempted"?"attempt":level);if(level!=="new"&&!store.has("review",p.id)){const rating=level==="attempted"||level==="assisted"?"again":"good";store.set("review",p.id,U.dueDate(null,rating,U.localDay(new Date())))}else if(level==="new")store.set("review",p.id,null);showNotice(U.statusLabels[level]+" saved")}
+function studyRow(p,sub,action){const row=el("div","study-row"),info=el("div","study-info");append(info,el("strong",null,p.title),el("span","small",p.diff+" · "+studentStatus(p)+(sub?" · "+sub:"")));append(row,info,action||button("Practice",()=>openGuide(p),"btn primary"));return row}
+function groupCard(title,sub){const c=el("section","panel student-panel");append(c,el("h2",null,title),sub?el("p","note",sub):null);return c}
+function editProfile(){
+ const content=$("content");clear(content);const p=profile(),draft={...p,known:[...p.known]},form=el("form","panel student-panel");append(content,heading("Set up your placement plan","Adjust anytime. Your solved problems and notes will remain intact.",button("Cancel",()=>navigate({view:"today",track:route.track}))),form);
+ const controls=el("div","student-form");
+ append(controls,select("skill","Current level",[["beginner","New to DSA"],["familiar","Know basic DSA"],["intermediate","Comfortable with common patterns"]],draft.skill,x=>draft.skill=x),select("lang","Practice language",["Python","C++","C","Java"].map(x=>[x,x]),draft.language,x=>draft.language=x));
+ function numberField(id,label,min,max,value){const n=el("input");n.type="number";n.min=min;n.max=max;n.required=true;n.value=String(value);n.addEventListener("input",()=>draft[id]=Number(n.value));return field(label,"profile-"+id,n)}
+ append(controls,numberField("minutes","Minutes per study day",15,240,draft.minutes),numberField("days","Study days per week (includes catch-up)",2,7,draft.days),numberField("weeks","Weeks until placement",1,26,draft.weeks));const start=el("input");start.type="date";start.required=true;start.value=draft.start;start.addEventListener("change",()=>draft.start=start.value);append(controls,field("Start date","profile-start",start));append(form,controls,el("h3",null,"Topics you already know"),el("p","note","These get lower priority, not removed permanently. You can still practice the entire roadmap."));
+ const known=el("div","topic-checkboxes");topics.forEach((t,i)=>{const n=el("input");n.type="checkbox";n.checked=draft.known.includes(i);n.addEventListener("change",()=>{draft.known=n.checked?[...new Set([...draft.known,i])]:draft.known.filter(x=>x!==i)});const label=el("label","topic-choice");append(label,n,el("span",null,t.name));append(known,label)});append(form,known);const submit=el("button","btn primary","Create my study plan");submit.type="submit";append(form,submit);form.addEventListener("submit",e=>{e.preventDefault();if(!U.isProfile(draft)){showNotice("Check the plan settings.");return}store.set("pref","profile",draft);navigate({view:"today",track:"core"});showNotice("Personal study plan saved")})
+}
+function renderToday(){
+ const content=$("content"),p=profile(),today=U.localDay(new Date()),q=U.todayQueue(problems,store,p,today),dayEvents=store.entries("event").map(e=>e.value).filter(e=>e.day===today),minutes=dayEvents.reduce((a,e)=>a+(e.minutes||0),0);clear(content);
+ const dateLabel=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}), head=heading("Today's study",dateLabel,store.has("pref","profile")?button("Edit study plan",editProfile):button("Personalize my plan",editProfile,"btn primary"));head.className+=" today-heading";append(content,head);
+ if(!store.has("pref","profile")){const welcome=groupCard("Make the plan yours","Default: 8 weeks · 60 minutes/day · 6 days/week. Set your deadline, language and time to get a personalized schedule.");welcome.className+=" welcome-panel";append(content,welcome)}
+ const summary=el("div","student-kpis");for(const [v,l] of [[minutes+" / "+p.minutes+" min","Recorded practice"],[dayEvents.filter(e=>e.action==="solve").length,"Solved today"],[q.due.length+q.otherDue,"Reviews due"],[q.plan.selected.length,"In your plan"]]){const card=el("div","resource");append(card,el("strong",null,v),el("div","small",l));append(summary,card)}append(content,summary);const grid=el("div","today-columns"),mainCol=el("div","daily-main"),rail=el("div","daily-rail");append(grid,mainCol,rail);append(content,grid);
+ const last=byId.get(store.get("pref","last")),session=store.get("pref","session");if(session&&session.problem!==last?.id){const running=byId.get(session.problem);if(running){const c=groupCard("Active timer","Continue or stop the timer for this problem.");append(c,studyRow(running,"Timer running",button("Open active session",()=>openGuide(running),"btn primary")));append(mainCol,c)}}if(last){const c=groupCard("Resume last problem",session?.problem===last.id?"A practice timer is still active.":"Continue exactly where you left off.");append(c,studyRow(last,"Last opened",button("Resume",()=>openGuide(last),"btn primary")));append(mainCol,c)}
+ const learning=groupCard("Practice session","Estimated time · Work at your own pace");learning.className+=" session-panel";if(q.items.length){const first=q.items[0].p,pr=U.prereq[first.topic].map(i=>topics[i].name);append(learning,el("p",null,"Next concept: "+topics[first.topic].name+(pr.length?" · Prerequisites: "+pr.join(", "):"")),link("Study concept",first.tutorial||U.topicsResources[first.topic]));for(const it of q.items){const controls=el("div","link-row");append(controls,button("Practice",()=>openGuide(it.p),"btn primary"),button("Move to tomorrow",()=>{store.set("defer",it.p.id,today);showNotice("Moved out of today's queue") }));append(learning,studyRow(it.p,it.minutes+" min"+(it.overdue?" · carried forward":""),controls))}}else append(learning,el("p",null,"No new scheduled task due today. Catch up on revision, rest, or practice a problem of your choice."),button("Browse roadmap",()=>navigate({view:"roadmap",track:"core"})));append(mainCol,learning);
+ const reviews=groupCard("Spaced revision","Review from memory first, then rate your recall. "+q.reviewBudget+" min reserved.");for(const x of q.due)append(reviews,studyRow(x,"10 min · due "+(store.get("review",x.id)?.due||"now"),button("Recall",()=>openGuide(x),"btn primary")));if(!q.due.length)append(reviews,el("p",null,"No reviews due today."));if(q.otherDue)append(reviews,el("p","note",q.otherDue+" more due; do them when you have time."));append(reviews,button("Full revision queue",()=>navigate({view:"revision",track:route.track})));reviews.className+=" review-panel";
+ const progressPanel=groupCard("Placement progress");progressPanel.className+=" daily-progress";const core=problems.filter(x=>x.core),done=core.filter(checked).length,completion=Math.round(100*done/core.length),pValue=el("div","daily-progress-number",completion+"%");append(progressPanel,pValue,el("p",null,done+" of "+core.length+" priority problems solved"),progress(done,core.length,"Placement track completion"),button("View progress",()=>navigate({view:"progress",track:route.track})));append(rail,progressPanel,reviews);
+ if(!q.items.length){const next=problems.find(x=>x.core&&!U.done(x,store));if(next){const rec=groupCard("Next recommended");append(rec,studyRow(next,U.estimate(next,p.skill)+" min",button("Open next",()=>openGuide(next),"btn primary")));append(mainCol,rec)}}
+}
+function renderStudentPlan(){
+ const content=$("content"),p=profile(),q=U.schedule(problems,p),byWeek=new Map();clear(content);append(content,heading("My placement plan",p.weeks+" weeks · "+p.minutes+" min/day · "+p.days+" days/week · "+p.language,button("Edit plan",editProfile,"btn primary")));
+ const overview=groupCard(q.selected.length+" of 140 priority problems fit your selected time","Target until "+q.end+". About 20% of each practice day is reserved for revision; one study day per week is a catch-up day. Estimates are approximate, and longer problems may span multiple days.");
+ const n=q.selected.filter(id=>U.done(byId.get(id),store)).length;append(overview,progress(n,q.selected.length,"Personal plan completion"),el("p",null,n+" completed · "+q.unplanned+" outside your current budget. Increase time or extend the deadline if you want a larger plan."));append(content,overview);
+ for(const s of q.slots){if(!byWeek.has(s.week))byWeek.set(s.week,new Map());for(const it of s.items){const map=byWeek.get(s.week);map.set(it.id,(map.get(it.id)||0)+it.minutes)}}
+ for(let w=1;w<=p.weeks;w++){const list=[...(byWeek.get(w)||new Map())],details=el("details","panel student-panel"),sum=el("summary",null,"Week "+w+" · "+list.length+" problems · "+list.filter(([id])=>U.done(byId.get(id),store)).length+" finished");append(details,sum,el("p","note",U.addDays(p.start,(w-1)*7)+" – "+U.addDays(p.start,w*7-1)+" · includes revision and catch-up"));for(const [id,minutes] of list)append(details,studyRow(byId.get(id),minutes+" planned min"));if(!list.length)append(details,el("p",null,"Flexible practice, catch-up or rest."));if(w===1)details.open=true;append(content,details)}
+}
+function renderNotebook(){
+ const content=$("content");clear(content);append(content,heading("My notebook","Search your saved approaches, mistakes, edge cases and personal tags."));const search=el("input","search");search.type="search";search.placeholder="Search notes, problem names or tags";search.setAttribute("aria-label","Search notebook");const list=el("div","student-list");append(content,search,list);
+ const draw=()=>{clear(list);const q=M.normalize(search.value),matches=problems.filter(p=>{const note=store.get("note",p.id),tag=store.get("company",p.id);return (note||tag)&&M.normalize(p.title+" "+(note||"")+" "+(tag||"")).includes(q)});if(!matches.length)append(list,el("div","empty","No matching notes. Open any problem guide to create your first note."));for(const p of matches){const c=groupCard(p.title,topics[p.topic].name+" · "+studentStatus(p));append(c,el("p","note-preview",store.get("note",p.id)||""),store.get("company",p.id)?el("p","small","Personal tags: "+store.get("company",p.id)):null,button("Open notebook entry",()=>openGuide(p)));append(list,c)}};
+ search.addEventListener("input",draw);draw()
+}
+function renderRevision(){
+ const content=$("content"),today=U.localDay(new Date());clear(content);append(content,heading("Revision queue","Use active recall. Ratings set the next spaced-repetition interval."));
+ const due=problems.filter(p=>U.needsReview(p,store,today)),upcoming=problems.filter(p=>store.get("review",p.id)?.due>today).sort((a,b)=>store.get("review",a.id).due.localeCompare(store.get("review",b.id).due));for(const [title,list] of [["Due now ("+due.length+")",due],["Upcoming ("+upcoming.length+")",upcoming]]){const c=groupCard(title);if(!list.length)append(c,el("p",null,"Nothing scheduled."));for(const p of list){const r=store.get("review",p.id);append(c,studyRow(p,(r?"Next: "+r.due+" · "+r.count+" ratings":"Unrated or flagged"),button("Review",()=>openGuide(p),"btn primary")))}append(content,c)}
+}
+function renderMock(){
+ const content=$("content");clear(content);const existing=store.get("pref","mock"),p=profile();append(content,heading("Placement mock test","Mixed-topic practice in a timed, hint-free workspace. External judges grade submissions; record the outcome yourself."));
+ if(!existing||existing.finished){if(existing){const c=groupCard("Last mock results","Self-reported results; not an official judge score.");for(const id of existing.ids){const x=byId.get(id);append(c,studyRow(x,existing.answers[id]||"Not attempted",button("Review solution",()=>openGuide(x))))}append(c,el("p",null,Object.values(existing.answers).filter(a=>a==="solved").length+" / "+existing.ids.length+" reported solved"));append(content,c)}
+ const settings=groupCard("Start a new mock"),draft={count:"3",minutes:"60"};append(settings,select("mock-count","Questions",[["2","2"],["3","3"],["4","4"],["5","5"]],draft.count,v=>draft.count=v),select("mock-min","Time limit",[["30","30 minutes"],["45","45 minutes"],["60","60 minutes"],["90","90 minutes"],["120","120 minutes"]],draft.minutes,v=>draft.minutes=v),button("Begin mock",()=>{store.set("pref","mock",{ids:U.mockQuestions(problems,+draft.count,p.skill),start:new Date().toISOString(),minutes:+draft.minutes,answers:{},finished:false})},"btn primary"));append(content,settings);return}
+ const end=Date.parse(existing.start)+existing.minutes*60000,remaining=Math.max(0,Math.ceil((end-Date.now())/1000)),c=groupCard("Mock in progress","Do not open solutions during the test. Results stay hidden until finish.");const timer=el("strong","timer",Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0"));timer.id="mockTimer";append(c,timer);
+ if(!remaining){append(c,el("p","alert","Time is up. Finish to review your recorded answers."))}else for(const [i,id] of existing.ids.entries()){const x=byId.get(id),row=el("div","study-row");append(row,el("strong",null,(i+1)+". "+x.title),link("Open problem",x.url),select("mock-answer-"+i,"Outcome",[["not-attempted","Not attempted"],["attempted","Attempted"],["solved","Solved"]],existing.answers[id]||"not-attempted",v=>{const latest=store.get("pref","mock");if(!latest||latest.finished||Date.now()>=end){renderMock();return}store.set("pref","mock",{...latest,answers:{...latest.answers,[id]:v}})}));append(c,row)}
+ append(c,button("Finish and review",()=>{const current=store.get("pref","mock");if(current&&!current.finished){store.set("pref","mock",{...current,finished:true});for(const id of current.ids)if(current.answers[id]&&current.answers[id]!=="not-attempted")store.event(id,"mock")}},"btn primary"));append(content,c);if(remaining&&typeof window.setInterval==="function"){if(mockTick)clearInterval(mockTick);mockTick=setInterval(()=>{const n=$("mockTimer");if(!n||route.view!=="mock"){clearInterval(mockTick);mockTick=null;return}const r=Math.max(0,Math.ceil((end-Date.now())/1000));n.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(!r){clearInterval(mockTick);mockTick=null;renderMock()}},1000)}
+}
+let mockTick=null;
+function hintPanel(p){
+ const c=groupCard("Get unstuck gradually","Try recalling an approach before revealing a hint. Each step reveals more.");const details=E.hints(p),links=M.links(p),lang=profile().language;let step=0;const stage=el("div","hint-stages"),reveal=button("Reveal hint 1",()=>{step++;const block=el("div","hint hint-step");if(step===1)append(block,el("strong",null,"1 · Think"),el("p",null,details.one));if(step===2)append(block,el("strong",null,"2 · Narrow the search"),el("p",null,details.two));if(step===3)append(block,el("strong",null,"3 · Approach"),el("p",null,details.three),el("p","note","Expected time: "+p.complexity),el("p",null,details.example));if(step===4){append(block,el("strong",null,"4 · Free written walkthrough and implementations"),el("p","note","Open code only after attempting. "+(lang==="C"?"The linked reference may use C++ rather than C.":"Select "+lang+" when available.")),U.reference(p)?link("Written solution · Python / C++ / Java",U.reference(p),"btn primary"):link("Find written community solutions",links.community,"btn primary"),link("Concept tutorial",links.concept),link("Find "+lang+" walkthroughs","https://www.youtube.com/results?search_query="+encodeURIComponent(p.title+" "+p.platform+" "+lang+" solution")),el("p","note","Pattern: "+p.tags.join(", ")));reveal.hidden=true}else reveal.textContent=step===3?"Reveal full solution resources":"Reveal hint "+(step+1);append(stage,block)},"btn primary");append(c,reveal,stage);return c
+}
+function practiceControls(p){
+ const c=groupCard("Focused practice","Set a timer and rate your own solution. Time is counted only when you stop the timer.");const time=el("p","timer");const timerBtn=button("",()=>{const active=store.get("pref","session");if(active?.problem===p.id){const min=Math.min(1440,Math.max(0,Math.round((Date.now()-Date.parse(active.start))/60000)));store.event(p.id,"session",{minutes:min});store.set("pref","session",null);showNotice(min+" minutes recorded")}else if(active){showNotice("Stop the active timer on your last problem first.");return}else store.set("pref","session",{problem:p.id,start:new Date().toISOString()});update()});function update(){const active=store.get("pref","session");if(active?.problem===p.id){time.textContent="Timer running since "+new Date(active.start).toLocaleTimeString();timerBtn.textContent="Stop & log time"}else{time.textContent=U.estimate(p,profile().skill)+" min estimated practice";timerBtn.textContent="Start timer"}}update();
+ const rating=select("mastery-rating","My result",Object.entries(U.statusLabels).filter(([k])=>k!=="legacy"||U.status(p,store)==="legacy"),U.status(p,store),v=>{if(v!=="legacy")recordLevel(p,v)});const reviews=el("div","link-row");for(const [key,label] of [["again","Forgot"],["hard","Hard recall"],["good","Good recall"],["easy","Easy recall"]])append(reviews,button(label,()=>reviewProblem(p,key)));const masteryText=el("p","small"),reviewText=el("p","small");function updateStudy(){const r=store.get("review",p.id);masteryText.textContent="Current status: "+studentStatus(p);reviewText.textContent=r?"Next review: "+r.due:"No review scheduled yet. Rate after recalling from memory.";update()}updateStudy();c.refreshStudy=updateStudy;append(c,time,timerBtn,masteryText,rating,el("h3",null,"Recall rating"),reviewText,reviews);
+ const tag=el("input");tag.maxLength=300;tag.value=store.get("company",p.id)||"";tag.placeholder="e.g. campus test or personal source";append(c,field("Personal company / test tags (not verified employer data)","personal-company",tag),button("Save tags",()=>{store.set("company",p.id,tag.value.trim()||null);showNotice("Personal tags saved")}));
+ const peer=problems.filter(x=>x.topic===p.topic),i=peer.indexOf(p),nav=el("div","link-row");if(i>0)append(nav,button("Previous problem",()=>openGuide(peer[i-1])));if(i<peer.length-1)append(nav,button("Next problem",()=>openGuide(peer[i+1])));append(c,nav);return c
+}
+
+
+function renderPlan(){
+ const content=$("content"),core=problems.filter(p=>p.core),done=core.filter(checked).length;clear(content);
+ append(content,heading("8-week placement plan",core.length+" priority questions. Filter by week to focus your practice.",button("Open placement track",()=>navigate({view:"roadmap",track:"core"}),"btn primary")));
+ const overview=el("div","panel");append(overview,el("h2",null,done+" of "+core.length+" priority problems solved"),progress(done,core.length,"Placement track progress"),el("p",null,"Plan time for revision as well as new questions."));append(content,overview);
+ for(let week=1;week<=8;week++){const list=core.filter(p=>M.placementWeek(p,topics)===week),count=list.filter(checked).length,nameSet=[...new Set(list.map(p=>topics[p.topic].name))];
+  const row=el("div","week"),info=el("div","week-info");append(info,el("strong",null,"Week "+week),el("small",null,nameSet.join(" · ")+" · "+count+"/"+list.length+" solved"),progress(count,list.length,"Week "+week+" progress"));
+  append(row,el("span","topic-icon",week),info,button("View problems",()=>{expanded.clear();navigate({view:"roadmap",track:"core",week})}));append(content,row)
+ }
+}
+/* Cloud is explicitly opt-in and available only in the private hosted build. */
+let cloudEnabled=false,cloudBusy=false,cloudTimer=null,cloudMessage="Offline edition — export/merge backup to transfer devices.";
+const cloudAvailable=document.documentElement.dataset.cloud==="true";
+if(cloudAvailable){try{cloudEnabled=storage?.getItem("algopath-cloud-enabled")==="yes"}catch{}cloudMessage=cloudEnabled?"Cloud sync enabled; waiting to sync.":"Private cloud sync is off. Enable to store progress in your signed-in account."}
+function cloudPanel(){const c=groupCard("Progress backup & device sync",cloudMessage);if(cloudAvailable){append(c,button(cloudEnabled?"Turn off automatic sync":"Enable private cloud sync",()=>{cloudEnabled=!cloudEnabled;try{storage?.setItem("algopath-cloud-enabled",cloudEnabled?"yes":"no")}catch{}if(cloudEnabled){cloudMessage="Sync enabled.";syncCloud()}else{clearTimeout(cloudTimer);cloudMessage="Automatic sync disabled. Existing cloud backup remains.";renderProgress()}},"btn primary"),cloudEnabled?button("Sync now",syncCloud):null);append(c,el("p","note","Your device records, including notes, are merged with your private account. Newer changes win. Export a backup before replacing anything."))}append(c,el("p",null,"Manual transfer: Export backup in the header, move the JSON to the other device, then Restore → Merge progress."));return c}
+async function syncCloud(){if(!cloudAvailable||!cloudEnabled||cloudBusy)return;cloudBusy=true;clearTimeout(cloudTimer);try{const data=store.exportData(),body=JSON.stringify(data);if(body.length>5000000)throw Error("Backup too large for cloud sync");const res=await fetch("/api/sync",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body});if(!res.ok)throw Error("Sync unavailable ("+res.status+")");const remote=await res.json();store.mergeRemote(remote);cloudMessage="Cloud synced "+new Date().toLocaleTimeString()+". Your local backup remains available.";if(route.view==="progress"&&!guide)renderProgress()}catch(e){cloudMessage="Cloud sync failed: "+e.message+". Data remains on this device; export a backup.";if(route.view==="progress"&&!guide)renderProgress()}finally{cloudBusy=false}}
+function queueCloud(){if(cloudAvailable&&cloudEnabled){clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,1800)}}
+
+function renderProgress(){
+ const content=$("content");clear(content);append(content,heading("My progress","Completion and recorded practice history"));
+ const chart=el("div","chart");for(const d of ["Easy","Medium","Hard"]){const list=problems.filter(p=>p.diff===d),n=list.filter(checked).length,row=el("div","chart-row");append(row,el("span","badge "+d,d),progress(n,list.length,d+" progress"),el("span",null,n+"/"+list.length));append(chart,row)}append(content,chart,heading("Topic progress","Track completed problems across all topics"));
+ const tchart=el("div","chart");topics.forEach((t,i)=>{const list=problems.filter(p=>p.topic===i),n=list.filter(checked).length,row=el("div","chart-row");append(row,el("span",null,t.name),progress(n,list.length,t.name+" progress"),el("span",null,n+"/"+list.length));append(tchart,row)});
+ const activity=store.entries("event").map(e=>e.value).sort((a,b)=>b.at.localeCompare(a.at));const days=new Set(activity.map(e=>e.day));append(content,tchart,el("p","note","Practice days recorded: "+days.size+". This history is independent of the current solved checkbox and uses the local calendar date."));const mastery=groupCard("Mastery distribution","Ratings are self-reported. Legacy solved items remain unrated.");for(const [k,label] of Object.entries(U.statusLabels))append(mastery,el("p",null,label+": "+problems.filter(p=>U.status(p,store)===k).length));append(content,mastery);const log=groupCard("Activity history","Last 100 entries · "+activity.reduce((sum,e)=>sum+(e.minutes||0),0)+" minutes recorded");for(const e of activity.slice(0,100)){const p=byId.get(e.problem);append(log,el("p","activity-entry",e.day+" · "+p.title+" · "+e.action+(e.minutes!==undefined?" · "+e.minutes+" min":"")+(e.rating?" · "+e.rating:"")))}if(!activity.length)append(log,el("p",null,"No activity yet."));append(content,log,cloudPanel())
+}
+function renderResources(){const content=$("content");clear(content);append(content,heading("Free learning resources","Some platforms require free accounts or offer optional premium features."));const grid=el("div","resource-grid");for(const [name,desc,url] of resources){const card=el("section","resource");append(card,el("h2",null,name),el("p",null,desc),link("Open "+name,url));append(grid,card)}append(content,grid)}
+function renderLinkHealth(){
+ const content=$("content");clear(content);append(content,heading("Link health","Link-check results, dates and local reports. An inconclusive check is not evidence that a link is broken."));
+ const h=window.LINK_HEALTH||{entries:{}},entries=h.entries||{},counts={ok:0,redirect:0,blocked:0,dead:0,error:0};
+ for(const r of Object.values(entries))if(Object.hasOwn(counts,r.status))counts[r.status]++;
+ const panel=el("section","panel"),summary=el("div","resource-grid");const countLabel={ok:"Reachable",redirect:"Redirected",blocked:"Access restricted",dead:"Not found",error:"Inconclusive"};for(const k of Object.keys(counts)){const x=el("div","resource");append(x,el("strong",null,counts[k]),el("p",null,countLabel[k]));append(summary,x)}append(panel,el("h2",null,"Verification snapshot"),el("p",null,h.checkedAt?"Last check: "+h.checkedAt.slice(0,10):"No live verification snapshot yet. The included link checker can populate this view."),summary);append(content,panel);
+ append(content,heading("Your flagged links","Reports are stored privately in this browser."));const flags=store.entries("link");if(!flags.length)append(content,el("div","empty","No practice links flagged."));
+ for(const f of flags){const p=byId.get(f.id);if(!p)continue;const row=el("div","week"),info=el("div","week-info");append(info,el("strong",null,p.title),el("small",null,f.value.at.slice(0,10)+" · "+f.value.reason));append(row,info,link("Alternate practice",M.links(p).alternative),button("Remove report",()=>store.set("link",p.id,null)));append(content,row)}
+}
+function download(data,name="algopath-progress-v2.json"){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function openBackup(data,trigger){
+ let p;try{p=store.preview(data)}catch(e){showNotice("Backup rejected: "+e.message);return}
+ backupTrigger=trigger;backupData=data;const c=$("importContent");clear(c);const top=el("div","dialog-head"),title=el("h2",null,"Restore progress");title.id="importTitle";append(top,title,button("×",()=>$("importDialog").close(),"btn","Close backup preview"));
+ const stats=el("div","backup-stats");for(const [label,v] of [["New records",p.adds],["Newer changes",p.updates],["Unchanged",p.unchanged],["Not in incoming backup",p.removes]]){const cell=el("div");append(cell,el("strong",null,v),el("span","small",label));append(stats,cell)}
+ const status=el("p","note","Merge keeps newer records from both backups. Replace makes this backup the current state, including removals. A recovery checkpoint will be created before either action.");status.setAttribute("role","status");
+ const merge=button("Merge progress",()=>applyBackup("merge",status),"btn primary"),replace=button("Replace progress",()=>{replace.disabled=true;status.textContent="Confirm replacement: click Replace existing progress below. Your existing state will first be saved as a recovery checkpoint.";append(c,button("Replace existing progress",()=>applyBackup("replace",status),"btn"))});
+ append(c,top,stats,status,el("div","link-row"));const actions=c.lastElementChild;append(actions,merge,replace,button("Download current backup",()=>download(store.exportData(),"algopath-before-import.json")));
+ $("importDialog").showModal();merge.focus()
+}
+function applyBackup(mode,status){
+ try{const result=store.applyBackup(backupData,mode);$("importDialog").close();showNotice(result.pending?"Import has unsaved records. Export a backup.":"Restored "+result.changed+" record(s). Recovery checkpoint saved.");render(true)}
+ catch(e){status.textContent=e.message}
+}
+$("importDialog").addEventListener("close",()=>{backupData=null;if(backupTrigger&&document.contains(backupTrigger))backupTrigger.focus()});
+$("export").addEventListener("click",()=>{if(guide)flushNote(true);download(store.exportData());showNotice("Backup download started.")});
+$("import").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error("Backup file is too large.");const data=JSON.parse(await file.text());openBackup(data,$("import"))}catch(err){showNotice("Backup rejected: "+err.message)}finally{e.target.value=""}});
+$("theme").addEventListener("click",()=>store.set("pref","theme",store.get("pref","theme")==="dark"?"light":"dark"));
+$("resume").addEventListener("click",()=>{const p=byId.get(store.get("pref","last"))||problems.find(p=>!checked(p)&&(route.track==="all"||p.core));if(!p){navigate({view:"progress",track:route.track});return}openGuide(p)});
+function render(force=false){
+ clearTimeout(searchTimer);navUpdate();updateTheme();updateStorage();metrics();$("crumb").textContent=names[route.view];document.title=names[route.view]+" — AlgoPath";const showHome=route.view==="roadmap"&&!route.week;
+ $("hero").hidden=!showHome;$("stats").hidden=!showHome;
+ if(force||viewBuilt!==route.view){viewBuilt=route.view;if(isCollection())renderRoadmap();else if(route.view==="today")renderToday();else if(route.view==="plan")renderStudentPlan();else if(route.view==="revision")renderRevision();else if(route.view==="notebook")renderNotebook();else if(route.view==="mock")renderMock();else if(route.view==="progress")renderProgress();else if(route.view==="resources")renderResources();else renderLinkHealth()}
+ if(route.problem&&byId.has(route.problem)&&!guide){const p=byId.get(route.problem);openGuide(p,rowNodes.get(p.id)?.guideButton,true)}
+}
+store.subscribe(({keys})=>{
+ if(!cloudBusy&&keys.length)queueCloud();updateStorage();metrics();updateTheme();
+ if(guide){updateGuideButtons();guide.refreshStudy?.();if(keys.includes("note:"+guide.p.id)){const incoming=store.get("note",guide.p.id)||"";
+   if(guide.dirty&&incoming!==guide.notes.value){guide.conflict=true;clearTimeout(guide.timer);guide.resolve.hidden=false;guide.status.textContent="A different note was saved in another tab. Choose which version to keep."}
+   else if(!guide.dirty&&incoming!==guide.notes.value){guide.notes.value=incoming;guide.status.textContent="Note updated from another tab."}
+ }}
+ if(isCollection())applyFilters();else if(route.view==="today"&&!$("profile-minutes"))renderToday();else if(route.view==="plan"&&!$("profile-minutes"))renderStudentPlan();else if(route.view==="revision")renderRevision();else if(route.view==="notebook"&&!guide)renderNotebook();else if(route.view==="mock")renderMock();else if(route.view==="progress")renderProgress();else if(route.view==="link-health")renderLinkHealth()
+});
+window.addEventListener("pagehide",()=>{if(guide){if(guide.conflict&&guide.dirty)store.set("draft",guide.p.id,guide.notes.value);else flushNote()}});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&guide){if(guide.conflict&&guide.dirty)store.set("draft",guide.p.id,guide.notes.value);else flushNote()}});
+// Pre-import recovery is available through a keyboard-accessible action beside Restore.
+const recovery=button("Undo import",()=>{const backup=store.priorBackup();if(backup)openBackup(backup,recovery);else showNotice("No pre-import checkpoint available.")},"btn");recovery.id="recoverBackup";recovery.setAttribute("aria-label","Recover previous backup");$("import").after(recovery);
+// Checkpoint availability is evaluated on every state change.
+store.subscribe(()=>{recovery.hidden=!store.priorBackup()});recovery.hidden=!store.priorBackup();
+if(!location.hash||location.hash==="#mainContent")setHash(route,true);
+try{render(true);if(cloudEnabled)queueCloud()}catch(err){const content=$("content");clear(content);append(content,el("div","alert","AlgoPath could not initialize. Existing data was left intact. Export a backup and report: "+err.message),button("Export valid progress",()=>download(store.exportData())))}
+})();
+
+
+</script>
+</body>
+</html>
